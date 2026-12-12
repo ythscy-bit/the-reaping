@@ -284,7 +284,7 @@ span.bad{color:var(--acc);font-size:13px}
 <h3>สนามและภัยต่าง ๆ</h3>
 <ul><li><b>ปิดพื้นที่:</b> ตั้งแต่รอบ 3 Gamemaker จะประกาศล่วงหน้า 1 รอบว่าโซนไหนจะถูกปิด (สุ่มได้ทุกโซน รวมถึงคอร์นูโคเปียหลังรอบ 6 ช่วงแรกทุก 2 รอบ หลังรอบ 8 ทุกรอบ) ใครยังอยู่ตอนปิดจะถูกไล่ออกมาและเสีย 2 HP คนที่อยู่โซนอื่นไม่โดน</li>
 <li><b>ตัวกลายพันธุ์ และกลลวงของ Gamemaker</b> เริ่มตั้งแต่กลางเกม และจะหนักขึ้นถ้าไม่มีใครตายหลายรอบ</li>
-<li><b>คอร์นูโคเปีย</b> หลังรอบแรกไม่เหลืออาหารหรือน้ำแล้ว และเป็นลานโล่ง ซ่อนตัวได้ผลแค่ครึ่งเดียว เจอคนง่ายขึ้น</li><li><b>งานเลี้ยง</b> ประกาศในรอบ 4 จัดกลางสนามในรอบ 5 มีของดีแต่คนจะมาเยอะ</li>
+<li><b>คอร์นูโคเปีย</b> เป็นลานโล่ง ซ่อนตัวได้ผลแค่ครึ่งเดียว เจอคนง่ายขึ้น</li><li><b>งานเลี้ยง</b> ประกาศในรอบ 4 จัดกลางสนามในรอบ 5 มีของดีแต่คนจะมาเยอะ</li>
 <li><b>เสียงปืนใหญ่</b> ดังทันทีเมื่อมีคนตาย 1 นัดต่อ 1 คน ชื่อและหน้าจะขึ้นบนท้องฟ้าตอนกลางคืน (ยกเว้นคุณเห็นกับตา)</li></ul>
 
 <h3>ความสามารถลับ</h3>
@@ -585,7 +585,7 @@ function resolve(S,stage){
   else if(k.startsWith('i:')){const i=k[2]==='?'?(TR(t)==='archer'&&!has(t,'BW')&&Math.random()<.6?'BW':TR(t)==='trap'&&!has(t,'TP')&&Math.random()<.5?'TP':pick(RIT)):k.slice(2);m+=' (+'+ITEMS[i].n+')'+give(t,i)}
   else if(k==='p'){t.s.p=1;m+=' [ติดพิษ]'}else if(k==='H'){t.s.H=1;m+=' [ภาพหลอน]'}else if(k==='N'){t.s.N=2;m+=' [กลืนอาหารไม่ลง]'}else if(k==='w'){t.s.w=1}else if(k==='D'){if(t.s.p)m+=' [หายพิษ]';t.s.p=0}
   else{const v=+k.slice(1);if(k[0]==='h')t.hp=Math.min(t.mx,t.hp+v);if(k[0]==='e')t.e=clamp(t.e+v,0,10);
-   if(k[0]==='f'){if(v>0&&t.s.N){m+=' (กลืนไม่ลง)';continue}if(v>0&&t.z==='C'&&S.round>1){m+=' (แต่ตรงคอร์นูโคเปียไม่เหลืออะไรให้กินแล้ว)';continue}t.f=clamp(t.f+v,0,10);if(v>0&&AR==='g'&&Math.random()<.3){t.s.p=1;m+=' [อาหารมีพิษ!]'}}}}return dl()+m};
+   if(k[0]==='f'){if(v>0&&t.s.N){m+=' (กลืนไม่ลง)';continue}t.f=clamp(t.f+v,0,10);if(v>0&&AR==='g'&&Math.random()<.3){t.s.p=1;m+=' [อาหารมีพิษ!]'}}}}return dl()+m};
 
  let KO;
  if(!B){
@@ -774,7 +774,7 @@ function resolve(S,stage){
   if(tr==='medic'&&injN(t)){const k=cureOne(t);lg(t.n+' รักษา'+INJ[k][0]+'ของตัวเอง',[t.id])}
   if(t.al&&injN(t)){const al_=byId[t.al];if(al_&&al_.alive&&al_.z===t.z&&al_.e>=3&&!al_.s.ko){const k=cureOne(t);al_.e-=2;lg(al_.n+' ทำแผล'+INJ[k][0]+'ให้ '+t.n,[t.id,al_.id])}}
   t.e=clamp(t.e+(j.R!=null?1:(tr==='runner'?3:2))-(t._p&&t._p.hd&&!t.s.ko?1:0),0,10);
-  if(t._p&&t._p.st==='walk'&&!t.s.ko&&Math.random()<.25){if(Math.random()<.6&&t.z!=='C'){t.f=clamp(t.f+2,0,10);lg(t.n+' เจอ'+FD+'ระหว่างทาง (+2)',[t.id])}else{const i=pick(RIT);lg(t.n+' เก็บ'+ITEMS[i].n+'ได้ระหว่างทาง'+give(t,i),[t.id])}}
+  if(t._p&&t._p.st==='walk'&&!t.s.ko&&Math.random()<.25){if(Math.random()<.6){t.f=clamp(t.f+2,0,10);lg(t.n+' เจอ'+FD+'ระหว่างทาง (+2)',[t.id])}else{const i=pick(RIT);lg(t.n+' เก็บ'+ITEMS[i].n+'ได้ระหว่างทาง'+give(t,i),[t.id])}}
   if(t._p&&t._p.nt==='sleep'){t.e=clamp(t.e+2,0,10);t.hp=Math.min(t.mx,t.hp+1);lg(t.n+' หลับพักผ่อน (+2 แรง, +1 HP)',[t.id])}else if(t._p&&t._p.nt==='watch'){t.e=clamp(t.e-3,0,10)}
   if(t.hp>0&&(t.hp<=4||(t.s.p&&t.hp<=6)||['I','B','L'].some(k=>j[k]!=null))&&useIt(t,'MK')){t.hp=Math.min(t.mx,t.hp+5);const c=t.s.p;t.s.p=0;const k=cureOne(t);lg(t.n+' ใช้ชุดปฐมพยาบาล (+5 HP'+(c?', หายพิษ':'')+(k?', รักษา'+INJ[k][0]:'')+')',[t.id])}
   if(t.s.nf){t.s.nf--;if(!t.s.nf)delete t.s.nf}else if(tr==='fav'&&Math.random()<.2){const i=pick(RIT);lg('ผู้ชมรัก '+t.n+' — สปอนเซอร์ส่ง'+ITEMS[i].n+'มาให้'+give(t,i),[t.id])}
