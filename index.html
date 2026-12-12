@@ -282,9 +282,9 @@ span.bad{color:var(--acc);font-size:13px}
 <p class="sm">ได้แผลครบ 3 จุดเมื่อไหร่ หมดสติ 1 รอบ · นอนหลับช่วยให้แผลหายเร็วขึ้น</p>
 
 <h3>สนามและภัยต่าง ๆ</h3>
-<ul><li><b>ปิดพื้นที่:</b> ตั้งแต่รอบ 3 Gamemaker จะประกาศล่วงหน้า 1 รอบว่าโซนไหนจะถูกปิด (ช่วงแรกทุก 2 รอบ หลังรอบ 8 ทุกรอบ) (มีเครื่องหมายบนแผนที่) ใครยังอยู่ตอนปิดจะถูกไล่ออกมาและเสีย 2 HP (คนที่อยู่โซนอื่นไม่โดน)</li>
+<ul><li><b>ปิดพื้นที่:</b> ตั้งแต่รอบ 3 Gamemaker จะประกาศล่วงหน้า 1 รอบว่าโซนไหนจะถูกปิด (สุ่มได้ทุกโซน รวมถึงคอร์นูโคเปียหลังรอบ 6 ช่วงแรกทุก 2 รอบ หลังรอบ 8 ทุกรอบ) ใครยังอยู่ตอนปิดจะถูกไล่ออกมาและเสีย 2 HP คนที่อยู่โซนอื่นไม่โดน</li>
 <li><b>ตัวกลายพันธุ์ และกลลวงของ Gamemaker</b> เริ่มตั้งแต่กลางเกม และจะหนักขึ้นถ้าไม่มีใครตายหลายรอบ</li>
-<li><b>งานเลี้ยง</b> ประกาศในรอบ 4 จัดกลางสนามในรอบ 5 มีของดีแต่คนจะมาเยอะ</li>
+<li><b>คอร์นูโคเปีย</b> หลังรอบแรกไม่เหลืออาหารหรือน้ำแล้ว และเป็นลานโล่ง ซ่อนตัวได้ผลแค่ครึ่งเดียว เจอคนง่ายขึ้น</li><li><b>งานเลี้ยง</b> ประกาศในรอบ 4 จัดกลางสนามในรอบ 5 มีของดีแต่คนจะมาเยอะ</li>
 <li><b>เสียงปืนใหญ่</b> ดังทันทีเมื่อมีคนตาย 1 นัดต่อ 1 คน ชื่อและหน้าจะขึ้นบนท้องฟ้าตอนกลางคืน (ยกเว้นคุณเห็นกับตา)</li></ul>
 
 <h3>ความสามารถลับ</h3>
@@ -580,12 +580,12 @@ function resolve(S,stage){
  const injP=(t,p,ks,why)=>{if(t.alive&&Math.random()<p)addInj(t,pick(ks),why)};
  const hurt=(t,v,by,how)=>{t.hp-=v;chk(t,by,how);if(!t.alive)return;
   if(how==='bite')injP(t,.4,['B'],'ถูกกัด');else if(how==='fire'||how==='fog'||how==='lava'||how==='fireball')injP(t,.35,['E'],'ควันและไฟ');else if(how==='trap')injP(t,.5,['L'],'กับดัก');else if(how==='pod'||how==='bolt'||how==='storm')injP(t,.3,['A','L','R'],'แรงระเบิด')};
- const apply=(t,e)=>{let m='';for(const k of toks(e)){
+ const apply=(t,e)=>{let m='';const h0=t.hp,f0=t.f,e0=t.e;const dl=()=>{const P=[],sg=v=>(v>0?'+':'−')+Math.abs(v);if(t.hp!==h0)P.push(sg(t.hp-h0)+' HP');if(t.f!==f0)P.push(sg(t.f-f0)+' '+FD);if(t.e!==e0)P.push(sg(t.e-e0)+' แรง');return P.length?' ('+P.join(', ')+')':''};for(const k of toks(e)){
   if(k==='x'){if(t.it.length){const i=t.it.splice(R(t.it.length),1)[0];m+=' (เสีย'+ITEMS[i].n+')'}}
   else if(k.startsWith('i:')){const i=k[2]==='?'?(TR(t)==='archer'&&!has(t,'BW')&&Math.random()<.6?'BW':TR(t)==='trap'&&!has(t,'TP')&&Math.random()<.5?'TP':pick(RIT)):k.slice(2);m+=' (+'+ITEMS[i].n+')'+give(t,i)}
   else if(k==='p'){t.s.p=1;m+=' [ติดพิษ]'}else if(k==='H'){t.s.H=1;m+=' [ภาพหลอน]'}else if(k==='N'){t.s.N=2;m+=' [กลืนอาหารไม่ลง]'}else if(k==='w'){t.s.w=1}else if(k==='D'){if(t.s.p)m+=' [หายพิษ]';t.s.p=0}
   else{const v=+k.slice(1);if(k[0]==='h')t.hp=Math.min(t.mx,t.hp+v);if(k[0]==='e')t.e=clamp(t.e+v,0,10);
-   if(k[0]==='f'){if(v>0&&t.s.N){m+=' (กลืนไม่ลง)';continue}t.f=clamp(t.f+v,0,10);if(v>0&&AR==='g'&&Math.random()<.3){t.s.p=1;m+=' [อาหารมีพิษ!]'}}}}return m};
+   if(k[0]==='f'){if(v>0&&t.s.N){m+=' (กลืนไม่ลง)';continue}if(v>0&&t.z==='C'&&S.round>1){m+=' (แต่ตรงคอร์นูโคเปียไม่เหลืออะไรให้กินแล้ว)';continue}t.f=clamp(t.f+v,0,10);if(v>0&&AR==='g'&&Math.random()<.3){t.s.p=1;m+=' [อาหารมีพิษ!]'}}}}return dl()+m};
 
  let KO;
  if(!B){
@@ -674,11 +674,11 @@ function resolve(S,stage){
   if(t.alive&&!a.alive){let m='';while(a.it.length){const i=a.it.shift();if(t.it.length<4){t.it.push(i);m+=ITEMS[i].n+' '}}if(m)lg(t.n+' เก็บของทั้งหมดของ '+a.n+': '+m.trim(),[t.id])}
   if(a.alive&&t.alive){a.gr=t.id;lg(a.n+' รอดมาได้ และจะไม่มีวันลืมการทรยศครั้งนี้ (สู้กับ '+t.n+' ได้ +2)',[a.id])}
   if(TR(t)==='fav'){t.s.nf=3;lg('ผู้ชมไม่ชอบคนทรยศ สปอนเซอร์เมิน '+t.n+' ไป 3 รอบ',[t.id])}});
- const fin=RL.every(z=>S.closed.includes(z));pairs=[];
+ const fin=ZL.filter(z=>!S.closed.includes(z)).length<=2;pairs=[];
  const zs={};A().forEach(t=>(zs[t.z]=zs[t.z]||[]).push(t));
  for(const z in zs){const g=shuffle(zs[z]),mc={};
   for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const a=g[i],b=g[j];if(stabbed.has(a.id)||stabbed.has(b.id)||!a.alive||!b.alive||(a.al===b.id&&!two))continue;const na=mc[a.id]||0,nb=mc[b.id]||0;if(na>=3||nb>=3)continue;
-   let ch=S.round===1?(z==='C'?.5:.35):fin||two?1:.7;if(M.dark)ch*=.4;if(NG&&!fin)ch*=.75;const hf=two?0:fin?.5:1;if(a._p.hd)ch*=1-hideP(a)*hf;if(b._p.hd)ch*=1-hideP(b)*hf;if(!two){if(a._p.st==='walk')ch*=1.25;if(b._p.st==='walk')ch*=1.25;ch=Math.min(.95,ch)}
+   let ch=S.round===1?(z==='C'?.5:.35):fin||two?1:.7;if(M.dark)ch*=.4;if(NG&&!fin)ch*=.75;const hf=two?0:fin?.5:1;const hc=z==='C'?.5:1;if(a._p.hd)ch*=1-hideP(a)*hf*hc;if(b._p.hd)ch*=1-hideP(b)*hf*hc;if(z==='C'&&!two)ch*=1.3;if(!two){if(a._p.st==='walk')ch*=1.25;if(b._p.st==='walk')ch*=1.25;ch=Math.min(.95,ch)}
    if(a.fake||b.fake)ch=Math.min(1,ch*1.5);const ex=Math.max(na,nb);if(ex&&!two)ch*=ex===1?.45:.2;
    if(Math.random()<ch){mc[a.id]=na+1;mc[b.id]=nb+1;
     if(two&&!KO.has(a.id)&&!KO.has(b.id)){duelPair=[a.id,b.id];lg(a.n+' กับ '+b.n+' เดินมาเจอกัน! สองคนสุดท้ายต้องดวลกันให้รู้ผล',[],1)}
@@ -774,7 +774,7 @@ function resolve(S,stage){
   if(tr==='medic'&&injN(t)){const k=cureOne(t);lg(t.n+' รักษา'+INJ[k][0]+'ของตัวเอง',[t.id])}
   if(t.al&&injN(t)){const al_=byId[t.al];if(al_&&al_.alive&&al_.z===t.z&&al_.e>=3&&!al_.s.ko){const k=cureOne(t);al_.e-=2;lg(al_.n+' ทำแผล'+INJ[k][0]+'ให้ '+t.n,[t.id,al_.id])}}
   t.e=clamp(t.e+(j.R!=null?1:(tr==='runner'?3:2))-(t._p&&t._p.hd&&!t.s.ko?1:0),0,10);
-  if(t._p&&t._p.st==='walk'&&!t.s.ko&&Math.random()<.25){if(Math.random()<.6){t.f=clamp(t.f+2,0,10);lg(t.n+' เจอ'+FD+'ระหว่างทาง (+2)',[t.id])}else{const i=pick(RIT);lg(t.n+' เก็บ'+ITEMS[i].n+'ได้ระหว่างทาง'+give(t,i),[t.id])}}
+  if(t._p&&t._p.st==='walk'&&!t.s.ko&&Math.random()<.25){if(Math.random()<.6&&t.z!=='C'){t.f=clamp(t.f+2,0,10);lg(t.n+' เจอ'+FD+'ระหว่างทาง (+2)',[t.id])}else{const i=pick(RIT);lg(t.n+' เก็บ'+ITEMS[i].n+'ได้ระหว่างทาง'+give(t,i),[t.id])}}
   if(t._p&&t._p.nt==='sleep'){t.e=clamp(t.e+2,0,10);t.hp=Math.min(t.mx,t.hp+1);lg(t.n+' หลับพักผ่อน (+2 แรง, +1 HP)',[t.id])}else if(t._p&&t._p.nt==='watch'){t.e=clamp(t.e-3,0,10)}
   if(t.hp>0&&(t.hp<=4||(t.s.p&&t.hp<=6)||['I','B','L'].some(k=>j[k]!=null))&&useIt(t,'MK')){t.hp=Math.min(t.mx,t.hp+5);const c=t.s.p;t.s.p=0;const k=cureOne(t);lg(t.n+' ใช้ชุดปฐมพยาบาล (+5 HP'+(c?', หายพิษ':'')+(k?', รักษา'+INJ[k][0]:'')+')',[t.id])}
   if(t.s.nf){t.s.nf--;if(!t.s.nf)delete t.s.nf}else if(tr==='fav'&&Math.random()<.2){const i=pick(RIT);lg('ผู้ชมรัก '+t.n+' — สปอนเซอร์ส่ง'+ITEMS[i].n+'มาให้'+give(t,i),[t.id])}
@@ -784,14 +784,14 @@ function resolve(S,stage){
  const CLT=S.cm==='ring'?['สนามพลังของ Capitol หดเข้ามา','ถูกสนามพลังช็อตจนต้องถอยออกมา','ได้ยินเสียงหึ่งของสนามพลังดังมาจากขอบสนาม']:
   {j:['ไฟป่าลุกลามมาถึง','ถูกไฟป่าไล่ต้อน','เห็นควันไฟลอยขึ้นจากที่ไกล ๆ'],i:['พายุหิมะกลืน','ถูกพายุหิมะไล่ต้อน','ได้ยินเสียงพายุหิมะคำรามอยู่ไกล ๆ'],d:['พายุทรายถล่ม','ถูกพายุทรายไล่ต้อน','เห็นกำแพงทรายสีส้มอยู่ที่ขอบฟ้า'],c:['น้ำทะเลท่วม','ถูกน้ำทะเลไล่ต้อน','ได้ยินเสียงคลื่นซัดดังกว่าทุกวัน'],y:['Capitol ปล่อยก๊าซพิษเข้า','สำลักก๊าซพิษ หนีออกมา','ได้กลิ่นก๊าซฉุน ๆ ลอยมาตามลม'],v:['ลาวาไหลท่วม','ถูกลาวาไล่ต้อน','เห็นแสงสีส้มของลาวาเรืองอยู่ไกล ๆ'],g:['เถาวัลย์หนามงอกปิด','ถูกเถาหนามบาด หนีออกมา','ได้ยินเสียงเถาวัลย์เลื้อยกรอบแกรบดังไปทั่ว']}[AR];
  // close zones announced last round, then announce the next ones (every 2 rounds from round 3)
- const evac=()=>A().forEach(t=>{if(S.closed.includes(t.z)){const op2=ZL.filter(z=>!S.closed.includes(z)).sort((a,b)=>hdist(a,t.z)-hdist(b,t.z)||hdist(a,'C')-hdist(b,'C'));const d=op2[0]||'C';lg(t.n+' '+CLT[1]+' หนีไปที่'+ZA(d)+' (−2 HP)',[t.id]);t.z=d;hurt(t,2,null,'zone')}});
+ const evac=()=>A().forEach(t=>{if(S.closed.includes(t.z)){const op2=ZL.filter(z=>!S.closed.includes(z)).sort((a,b)=>hdist(a,t.z)-hdist(b,t.z)||hdist(a,'C')-hdist(b,'C'));const d=op2[0]||t.z;lg(t.n+' '+CLT[1]+' หนีไปที่'+ZA(d)+' (−2 HP)',[t.id]);t.z=d;hurt(t,2,null,'zone')}});
  if(S.warn&&S.warn.length){const cz=S.warn.filter(z=>!S.closed.includes(z));S.warn=[];if(cz.length){cz.forEach(z=>S.closed.push(z));lg(CLT[0]+' '+cz.map(ZA).join(', ')+' — พื้นที่นั้นถูกปิดแล้ว',[],1);evac()}}
- if(S.round>=3&&(S.round<8?S.round%2===1:true)){const op=RL.filter(z=>!S.closed.includes(z));if(op.length){const k=S.ms||1;let cz;
-  if(S.cm==='ring'){const far=Math.max(...op.map(z=>hdist(z,'C')));let c=shuffle(op.filter(z=>hdist(z,'C')===far));if(c.length<k)c=c.concat(shuffle(op.filter(z=>hdist(z,'C')<far)));cz=c.slice(0,k)}
-  else{if(S.sw==null)S.sw=R(6);const dv=DIRS[S.sw],vx=Math.sqrt(3)*(dv[0]+dv[1]/2),vy=1.5*dv[1];const pr=z=>{const[q,r]=AX[z];return Math.sqrt(3)*(q+r/2)*vx+1.5*r*vy};cz=op.sort((a,b)=>pr(b)-pr(a)||hdist(b,'C')-hdist(a,'C')).slice(0,k)}
-  S.warn=cz;lg('ประกาศจาก Gamemaker: '+cz.map(ZA).join(', ')+' จะถูกปิดเมื่อจบรอบหน้า ('+CLT[2]+') ใครยังอยู่ตรงนั้นจะเสีย 2 HP',[],1)}}
+ if(S.round>=3&&(S.round<8?S.round%2===1:true)){const open=ZL.filter(z=>!S.closed.includes(z));const k=Math.min(S.ms||1,open.length-2);
+  if(k>0){const conn=set=>{if(!set.length)return true;const st=[set[0]],sn=new Set(st);while(st.length){const z=st.pop();set.forEach(y=>{if(!sn.has(y)&&adj(z,y)){sn.add(y);st.push(y)}})}return sn.size===set.length};
+   let rem=open.slice(),cz=[];for(let n=0;n<k;n++){const cand=shuffle(rem.filter(z=>!(z==='C'&&S.round<6))).filter(z=>conn(rem.filter(y=>y!==z)));if(!cand.length)break;cz.push(cand[0]);rem=rem.filter(y=>y!==cand[0])}
+   if(cz.length){S.warn=cz;lg('ประกาศจาก Gamemaker: '+cz.map(ZA).join(', ')+' จะถูกปิดเมื่อจบรอบหน้า ('+CLT[2]+') ใครยังอยู่ตรงนั้นจะเสีย 2 HP',[],1)}}}
  if(S.round===4&&!S.feast){S.feast=5;lg('ประกาศ: รอบหน้ามีงานเลี้ยงที่'+ZA('C')+' ใครอยู่ที่นั่นจะได้ลุ้นของดี',[],1)}
- if(RL.every(z=>S.closed.includes(z))&&A().length>1&&!S.finA){S.finA=1;lg('ระยะสุดท้าย: เหลือแค่ใจกลางสนาม ทุกคนถูกต้อนมาอยู่ด้วยกัน ซ่อนตัวยากขึ้น',[],1)}
+ if(ZL.filter(z=>!S.closed.includes(z)).length<=2&&A().length>1&&!S.finA){S.finA=1;lg('ระยะสุดท้าย: สนามเหลือแค่ '+ZL.filter(z=>!S.closed.includes(z)).map(ZA).join(' กับ ')+' ทุกคนถูกต้อนมาอยู่ด้วยกัน ซ่อนตัวยากขึ้น',[],1)}
 
  S.quiet=deathsThis?0:(S.quiet||0)+1;S.cannon=deathsThis-(B?(S.dth||0):0);
  if(S.cannon)L.splice(0,0,{t:'ปืนใหญ่ดัง '+S.cannon+' นัด',w:[],p:1});
@@ -805,8 +805,8 @@ function resolve(S,stage){
  if(al.length<=1){S.status='over';S.win=al[0]?al[0].id:null;S.traits={};T.forEach(t=>S.traits[t.id]=TR(t)||'');lg(al[0]?(al[0].fake?'Capitol ชนะ... บรรณาการปลอมคือผู้รอดคนสุดท้าย':al[0].n+' คือผู้ชนะแห่งสนามประลอง!'):'ไม่มีใครรอดเลย...',[],1)}
  else{if(al.length===2&&!S.duel&&duelPair&&duelPair.every(id=>byId[id].alive)){S.duel={a:duelPair[0],b:duelPair[1],n:0,h:[]};al.forEach(t=>{t.al=null;if(t.s)delete t.s.ko});S.warn=[];S.fog=null;
    lg('รอบหน้า: ดวลรอบสุดท้ายระหว่าง '+byId[duelPair[0]].n+' กับ '+byId[duelPair[1]].n,[],1)}
-  else if(al.length===2&&!S.duel){const[x,y]=al;S.duel={a:x.id,b:y.id,n:0,h:[]};al.forEach(t=>{t.al=null;if(t.s)delete t.s.ko;t.z='C'});S.warn=[];S.fog=null;
-   lg('เหลือ 2 คนสุดท้าย! Gamemaker ต้อนทั้งคู่มาที่'+ZA('C')+' — รอบหน้าดวลรอบสุดท้ายระหว่าง '+x.n+' กับ '+y.n,[],1)}
+  else if(al.length===2&&!S.duel){const[x,y]=al;const dz=S.closed.includes('C')?(ZL.find(z=>!S.closed.includes(z))||'C'):'C';S.duel={a:x.id,b:y.id,n:0,h:[]};al.forEach(t=>{t.al=null;if(t.s)delete t.s.ko;t.z=dz});S.warn=[];S.fog=null;
+   lg('เหลือ 2 คนสุดท้าย! Gamemaker ต้อนทั้งคู่มาที่'+ZA(dz)+' — รอบหน้าดวลรอบสุดท้ายระหว่าง '+x.n+' กับ '+y.n,[],1)}
   S.ph='rev';S.dl=Date.now()+22000}
  return S;
 }
