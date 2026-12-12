@@ -262,14 +262,14 @@ span.bad{color:var(--acc);font-size:13px}
 <h3>พันธมิตร</h3>
 <ul><li>แบ่งอาหารให้กันเมื่ออีกคนหิว</li><li>ทำแผลให้กัน</li><li>เฝ้ายามปลุกกันตอนกลางคืน</li><li>ช่วยกันตอนสู้ ถ้าอยู่โซนเดียวกัน</li><li>มีพันธมิตรได้ทีละ 1 คน และไม่มีวันแตกเอง เว้นแต่มีคนแทงข้างหลัง</li></ul>
 
-<h3>ไอเทม (พกได้ 4 ชิ้น)</h3><p class="sm">ในการ์ดตัวละคร กด <b>ใช้</b> (ยา/เสบียง) <b>ทิ้ง</b> หรือ <b>หยิบ</b> ของที่วางอยู่บนพื้นในช่องเดียวกันได้ จะทำตอนเริ่มรอบหลังกดยืนยัน ถ้าไม่ได้สั่ง ยาและเสบียงจะถูกใช้เองเมื่อจำเป็น ถ้ากระเป๋าเต็มแล้วเจอของ ของจะถูกวางไว้ที่พื้นให้หยิบรอบหน้า</p>
+<h3>ไอเทม (พกได้ 4 ชิ้น)</h3><p class="sm">ในการ์ดตัวละคร กด <b>ใช้</b> (ยา/เสบียง) <b>ทิ้ง</b> หรือ <b>หยิบ</b> ของที่คุณซ่อนไว้ในช่องนี้กลับมาได้ (คนอื่นมองไม่เห็นของที่คุณซ่อน) จะทำตอนเริ่มรอบหลังกดยืนยัน ถ้าไม่ได้สั่ง ยาและเสบียงจะถูกใช้เองเมื่อจำเป็น ถ้ากระเป๋าเต็มแล้วเจอของ ของจะถูกซ่อนไว้ตรงนั้นให้กลับมาหยิบทีหลัง</p>
 <table><tr><th>ของ</th><th>ใช้ทำอะไร</th></tr>
 <tr><td>มีด / ธนู</td><td>สู้ +2</td></tr><tr><td>หอก</td><td>สู้ +3</td></tr><tr><td>ดาบทองต้องสาป</td><td>สู้ +5</td></tr>
 <tr><td>ชุดปฐมพยาบาล</td><td>ใช้เองเมื่อ HP ต่ำหรือแผลหนัก: +5 HP หายพิษ รักษาแผล 1 จุด</td></tr>
 <tr><td>เสบียง</td><td>+4 อาหาร (กินเองตอนหิว)</td></tr>
 <tr><td>เชือก</td><td>ข้ามน้ำปลอดภัย ดามขาที่หักได้</td></tr>
 <tr><td>ผ้าพราง</td><td>ช่วยตอนซ่อน</td></tr>
-<tr><td>กับดัก</td><td>วางรอบที่ซ่อน คนที่บุกเข้ามาจะโดน −3 HP</td></tr></table>
+<tr><td>กับดัก</td><td>ถ้าคุณอยู่ที่เดิมหรือซ่อนตัว แล้วมีคนบุกมา เขาจะเหยียบกับดัก −3 HP ก่อนสู้ (ใช้แล้วหมด)</td></tr></table>
 
 <h3>บาดแผล</h3>
 <table><tr><th>แผล</th><th>ผล</th></tr>
@@ -574,7 +574,7 @@ function resolve(S,stage){
   lg(t.n+(t.d?' (เขต '+t.d+')':'')+' ล้มลงและไม่ลุกขึ้นมาอีก',[t.id].concat(wit));
   if(by&&M.bounty===t.id&&by.alive){const a=pick(RIT),b=pick(RIT);lg(by.n+' ปลิดชีพเป้าหมายค่าหัว ได้รับ'+ITEMS[a].n+'และ'+ITEMS[b].n+give(by,a)+give(by,b),[by.id]);lg('มีคนเก็บค่าหัวได้แล้ว',[],1)}};
  const chk=(t,by,how)=>{if(t.alive&&t.hp<=0)kill(t,by,how)};
- S.gr=S.gr||{};const give=(t,i)=>{if(t.it.length>=4){(S.gr[t.z]=S.gr[t.z]||[]).push(i);return' (กระเป๋าเต็ม วาง'+ITEMS[i].n+'ไว้ที่พื้น)'}t.it.push(i);return''};
+ S.gr=S.gr||{};const give=(t,i)=>{if(t.it.length>=4){(S.gr[t.id+'|'+t.z]=S.gr[t.id+'|'+t.z]||[]).push(i);return' (กระเป๋าเต็ม ซ่อน'+ITEMS[i].n+'ไว้ตรงนี้)'}t.it.push(i);return''};
  const addInj=(t,k,why)=>{if(!t.alive)return;t.j=t.j||{};if(t.j[k]!=null){if(INJT[k]<99&&k!=='B')t.j[k]=Math.max(t.j[k],INJT[k]);return}if(k==='B'&&t.j.I!=null)return;
   const was=injN(t);t.j[k]=INJT[k];lg(t.n+' บาดเจ็บ: '+INJ[k][0]+(why?' ('+why+')':''),[t.id]);if(was>=2&&!t.s.ko){t.s.ko=1;lg(t.n+' บาดเจ็บหนักเกินไป หมดสติไป 1 รอบ!',[t.id])}};
  const injP=(t,p,ks,why)=>{if(t.alive&&Math.random()<p)addInj(t,pick(ks),why)};
@@ -592,11 +592,11 @@ function resolve(S,stage){
  A().forEach(t=>{t.s=t.s||{};let p=P[t.id];if(t.bot||!p||!(p.r===S.round&&p.ok)){if(!t.bot)lg(t.n+' ลังเลจนหมดเวลา ร่างกายตัดสินใจเอง',[t.id]);p=botPick(S,t)}t._p=Object.assign({},p);t._p.stay=!t._p.mv||t._p.mv===t.z?1:0;t._p.hd=t._p.st==='hide'?1:0;if(NG&&!t._p.nt)t._p.nt='watch';if(!NG)t._p.nt=null;if(t.s.ko){t._p.st='hide';t._p.nt=null;t._p.mv=t.z}});
  KO=new Set(A().filter(t=>t.s.ko).map(t=>t.id));KO.forEach(id=>lg(byId[id].n+' ยังหมดสติอยู่ ทำอะไรไม่ได้',[id]));
  // 0 bag: drop / pick up / use
- A().forEach(t=>{if(KO.has(t.id))return;const g=S.gr[t.z]=S.gr[t.z]||[];
-  if(t.bot){if(g.length&&t.it.length<4&&Math.random()<.5){const k=g.slice().sort((a,b)=>(ITEMS[b].a||0)-(ITEMS[a].a||0))[0];g.splice(g.indexOf(k),1);t.it.push(k);lg(t.n+' หยิบ'+ITEMS[k].n+'จากพื้น',[t.id])}return}
+ A().forEach(t=>{if(KO.has(t.id))return;const gk=t.id+'|'+t.z;const g=S.gr[gk]=S.gr[gk]||[];
+  if(t.bot){if(g.length&&t.it.length<4&&Math.random()<.5){const k=g.slice().sort((a,b)=>(ITEMS[b].a||0)-(ITEMS[a].a||0))[0];g.splice(g.indexOf(k),1);t.it.push(k);lg(t.n+' หยิบ'+ITEMS[k].n+'ที่ซ่อนไว้',[t.id])}return}
   const b=t._p.bag;if(!b)return;
-  const di=[...new Set(b.drop||[])].filter(x=>x>=0&&x<t.it.length).sort((a,c)=>c-a);const dn=[];di.forEach(x=>{const k=t.it.splice(x,1)[0];g.push(k);dn.push(ITEMS[k].n)});if(dn.length)lg(t.n+' ทิ้ง'+dn.join(', ')+'ไว้ที่พื้น',[t.id]);
-  if(b.take&&ITEMS[b.take]){const x=g.indexOf(b.take);if(x<0)lg(t.n+' จะหยิบ'+ITEMS[b.take].n+' แต่มีคนเอาไปก่อนแล้ว',[t.id]);else if(t.it.length>=4)lg(t.n+' กระเป๋าเต็ม หยิบ'+ITEMS[b.take].n+'ไม่ได้',[t.id]);else{g.splice(x,1);t.it.push(b.take);lg(t.n+' หยิบ'+ITEMS[b.take].n+'จากพื้น',[t.id])}}
+  const di=[...new Set(b.drop||[])].filter(x=>x>=0&&x<t.it.length).sort((a,c)=>c-a);const dn=[];di.forEach(x=>{const k=t.it.splice(x,1)[0];g.push(k);dn.push(ITEMS[k].n)});if(dn.length)lg(t.n+' ซ่อน'+dn.join(', ')+'ไว้ตรงนี้',[t.id]);
+  if(b.take&&ITEMS[b.take]){const x=g.indexOf(b.take);if(x<0)lg(t.n+' จะหยิบ'+ITEMS[b.take].n+' แต่ของหายไปแล้ว',[t.id]);else if(t.it.length>=4)lg(t.n+' กระเป๋าเต็ม หยิบ'+ITEMS[b.take].n+'ไม่ได้',[t.id]);else{g.splice(x,1);t.it.push(b.take);lg(t.n+' หยิบ'+ITEMS[b.take].n+'ที่ซ่อนไว้',[t.id])}}
   if(b.use&&t.it.includes(b.use)){if(b.use==='MK'){t.it.splice(t.it.indexOf('MK'),1);t.hp=Math.min(t.mx,t.hp+5);const c=t.s.p;t.s.p=0;const k=cureOne(t);lg(t.n+' ใช้ชุดปฐมพยาบาล (+5 HP'+(c?', หายพิษ':'')+(k?', รักษา'+INJ[k][0]:'')+')',[t.id])}
    else if(b.use==='FD'){if(t.s.N)lg(t.n+' พยายามกินเสบียงแต่กลืนไม่ลง',[t.id]);else{t.it.splice(t.it.indexOf('FD'),1);t.f=clamp(t.f+4,0,10);lg(t.n+' กินเสบียง (+4 '+FD+')',[t.id])}}}});
  // 1 events
@@ -647,15 +647,16 @@ function resolve(S,stage){
   const op=ZL.filter(z=>z!==o.z&&adj(o.z,z)&&!S.closed.includes(z)&&!blocked(S,o.z,z));const dz=op.length?pick(op):o.z;o.z=dz;o.e=clamp(o.e-2,0,10);
   lg(o.n+' หนีพ้น '+f.n+' ไปที่'+ZA(dz),[o.id,f.id]);return true};
  let duelPair=B?(S.dp||null):null;
+ const trp=(o,f)=>{if(!o.alive||!f.alive||!has(o,'TP')||!(o._p.stay||o._p.hd))return;if(TR(f)==='trap'){lg(f.n+' มองเห็นกับดักของ '+o.n+' ทัน',[f.id,o.id]);return}useIt(o,'TP');const dm=TR(o)==='trap'?5:3;lg(f.n+' เหยียบกับดักที่ '+o.n+' วางไว้ (−'+dm+' HP)',[f.id,o.id]);hurt(f,dm,o,'trap')};
  const meet=(a,b)=>{const sa=a._p.st,sb=b._p.st;
   for(const[x,y]of[[a,b],[b,a]])if(KO.has(x.id)&&y._p.st==='fight'&&!KO.has(y.id)){lg(y.n+' พบ '+x.n+' นอนหมดสติอยู่...',[x.id,y.id]);kill(x,y,'fight');return}
   if(KO.has(a.id)||KO.has(b.id)){lg((KO.has(a.id)?b:a).n+' เดินผ่านคนหมดสติไปเงียบ ๆ',[a.id,b.id]);return}
   if(S.pair&&a.d&&a.d===b.d){lg(a.n+' กับ '+b.n+' มาจากเขตเดียวกัน กฎใหม่ทำให้ทั้งคู่ไม่ทำร้ายกัน',[a.id,b.id]);return}
-  if(sa==='fight'&&sb==='fight'){lg(a.n+' กับ '+b.n+' ปะทะกันซึ่งหน้า!',[a.id,b.id]);duel(a,b,0,0)}
+  if(sa==='fight'&&sb==='fight'){lg(a.n+' กับ '+b.n+' ปะทะกันซึ่งหน้า!',[a.id,b.id]);trp(a,b);trp(b,a);if(a.alive&&b.alive)duel(a,b,0,0)}
   else if(sa==='fight'||sb==='fight'){const[f,o]=sa==='fight'?[a,b]:[b,a],so=o._p.st;
-   if(so==='ally'){lg(o.n+' ยื่นมือขอเป็นพันธมิตร แต่ '+f.n+' ลอบโจมตี!',[f.id,o.id]);duel(f,o,TR(f)==='trick'?4:2,0)}
-   else if(so==='flee'){if(!flee(o,f))duel(f,o,2,0)}
-   else{lg(f.n+' บุกเข้าใส่ '+o.n+'!',[f.id,o.id]);if(has(o,'TP')&&TR(f)==='trap'){lg(f.n+' มองเห็นกับดักของ '+o.n+' ทัน',[f.id,o.id])}else if(o._p.hd&&useIt(o,'TP')){const dm=TR(o)==='trap'?5:3;lg(f.n+' เหยียบกับดักที่ '+o.n+' วางไว้รอบที่ซ่อน (−'+dm+' HP)',[f.id,o.id]);hurt(f,dm,o,'trap')}if(f.alive)duel(f,o,0,0)}}
+   if(so==='ally'){lg(o.n+' ยื่นมือขอเป็นพันธมิตร แต่ '+f.n+' ลอบโจมตี!',[f.id,o.id]);trp(o,f);if(f.alive&&o.alive)duel(f,o,TR(f)==='trick'?4:2,0)}
+   else if(so==='flee'){if(!flee(o,f)){trp(o,f);if(f.alive&&o.alive)duel(f,o,2,0)}}
+   else{lg(f.n+' บุกเข้าใส่ '+o.n+'!',[f.id,o.id]);trp(o,f);if(f.alive&&o.alive)duel(f,o,0,0)}}
   else if(sa==='ally'&&sb==='ally'){if(!a.al&&!b.al&&A().length>3&&!b.fake&&!a.fake){a.al=b.id;b.al=a.id;a.f=clamp(a.f+1,0,10);b.f=clamp(b.f+1,0,10);lg(a.n+' กับ '+b.n+' จับมือเป็นพันธมิตร แบ่ง'+FD+'กัน (+1)',[a.id,b.id])}else lg(a.n+' กับ '+b.n+' ตกลงกันไม่ได้ ต่างคนต่างไป',[a.id,b.id])}
   else if(sa==='flee'||sb==='flee')lg((sa==='flee'?a:b).n+' รีบเดินหนีไปอีกทาง ไม่มีใครตามไป',[a.id,b.id]);
   else lg(a.n+' กับ '+b.n+' สบตากันครู่หนึ่ง แล้วต่างคนต่างถอยไป',[a.id,b.id])};
@@ -976,21 +977,21 @@ function duelV(mt){const d=G.duel,a=G.T.find(t=>t.id===d.a),b=G.T.find(t=>t.id==
  else if(G.ph==='pick')h+='<p class="mute">รอทั้งสองฝ่ายเลือก…</p>';
  if(d.h.length)h+='<ul class="log">'+d.h.slice().reverse().map((x,i)=>'<li>ครั้งที่ '+(d.n-i)+': '+(a.id===me?'คุณ':esc(a.n))+' '+DN[x.a]+' · '+(b.id===me?'คุณ':esc(b.n))+' '+DN[x.b]+'</li>').join('')+'</ul>';
  return h+'</div>'}
-const EFX={walk:'25% เก็บของหรืออาหารระหว่างทาง · แต่เจอคนง่ายขึ้น',hide:'เจอคนยากขึ้น · ฟื้นแรงน้อยลง 1 · มีกับดักจะดักคนที่บุกมา',stab:'ลอบแทงพันธมิตร ได้เปรียบมาก · จะถูกมองว่าทรยศ',sleep:'+2 แรง +1 HP · ต้องอยู่ที่เดิม · โดนบุกขณะหลับ −3',watch:'−3 แรง · สู้ +2 ถ้าอยู่ที่เดิม (+1 ถ้าเดินไปที่อื่น)',fight:'บุกใส่ ทอยสู้กัน คะแนนสูงกว่าชนะ',flee:'ถ้าโดนบุก ~35% หนีพ้น (−2 แรง) · หนีไม่พ้นโดนตีจากด้านหลัง',ally:'ถ้าเขาชวนด้วย ได้เป็นพันธมิตร · ถ้าเขาบุก คุณเสียเปรียบหนัก',pass:'ไม่ทำอะไร · ถ้าเขาบุกก็สู้ตามปกติ'};
+const EFX={walk:'25% เก็บของหรืออาหารระหว่างทาง · แต่เจอคนง่ายขึ้น',hide:'เจอคนยากขึ้น · ฟื้นแรงน้อยลง 1',stab:'ลอบแทงพันธมิตร ได้เปรียบมาก · จะถูกมองว่าทรยศ',sleep:'+2 แรง +1 HP · ต้องอยู่ที่เดิม · โดนบุกขณะหลับ −3',watch:'−3 แรง · สู้ +2 ถ้าอยู่ที่เดิม (+1 ถ้าเดินไปที่อื่น)',fight:'บุกใส่ ทอยสู้กัน คะแนนสูงกว่าชนะ',flee:'ถ้าโดนบุก ~35% หนีพ้น (−2 แรง) · หนีไม่พ้นโดนตีจากด้านหลัง',ally:'ถ้าเขาชวนด้วย ได้เป็นพันธมิตร · ถ้าเขาบุก คุณเสียเปรียบหนัก',pass:'ไม่ทำอะไร · ถ้าเขาบุกก็สู้ตามปกติ'};
 const SB=(k,l)=>'<b>'+l+'</b><small>'+EFX[k]+'</small>';
 const STH={walk:'เดินทางตามปกติ เจอคนได้ตามปกติ',pass:'ไม่ทำอะไร ถ้าอีกฝ่ายบุกก็ตั้งรับ',fight:'บุกใส่คนที่เจอ',hide:'หลบซ่อน ลดโอกาสที่จะเจอใคร',ally:'ถ้าอีกฝ่ายชวนด้วย ได้เป็นพันธมิตร',flee:'ถ้าโดนบุกจะพยายามวิ่งหนี',stab:'ลอบโจมตีพันธมิตรของตัวเอง',sleep:'+2 แรง +1 HP แต่ต้องอยู่กับที่ และถ้าโดนบุกจะเสียเปรียบ',watch:'−3 แรง แต่ตั้งรับได้ดีกว่า'};
 const NCOL=['#7cc7ff','#ff9a8a','#9be38f','#d6a2ff','#ffb86b','#6fe3d2','#ff8fc8','#b8c4ff','#c9b6ff','#8fd0ff','#f2a2a2','#a6e8b8'];
 const colN=h=>{if(!G||!G.T)return h;const mt=G.T.find(t=>t.id===me);const ns=G.T.filter(t=>t.n&&t.n.length>=2&&!(mt&&t.id===mt.id)).map((t,i)=>[esc(t.n),i]);ns.sort((a,b)=>b[0].length-a[0].length);
  const re=new RegExp('('+['คุณ'].concat(ns.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).join('|')+')','g');const ix=Object.fromEntries(ns.map(x=>[x[0],x[1]]));
  return h.replace(re,m=>m==='คุณ'?'<b class="you">คุณ</b>':'<span class="nm" style="color:'+NCOL[G.T.findIndex(t=>esc(t.n)===m)%NCOL.length]+'">'+m+'</span>')};
-const ITD={KN:'มีด — สู้ +2',SP:'หอก — สู้ +3',BW:'ธนู — สู้ +2 (นักแม่นธนูยิงนำ 3 ดาเมจ)',GD:'ดาบทองต้องสาป — สู้ +5 แต่ทุกคนรู้ว่าคุณอยู่ไหน',MK:'ชุดปฐมพยาบาล — ใช้เองเมื่อ HP ต่ำหรือแผลหนัก: +5 HP หายพิษ รักษาแผล 1 จุด',FD:'เสบียง — กินเองเมื่ออาหารเหลือ ≤3 (+4)',RP:'เชือก — ข้ามน้ำปลอดภัย ดามขาที่หักได้',CM:'ผ้าพราง — ซ่อนตัวเก่งขึ้น 20%',TP:'กับดัก — ถ้าเลือก "ซ่อน" แล้วมีคนบุกมา เขาโดน −3 HP'};
+const ITD={KN:'มีด — สู้ +2',SP:'หอก — สู้ +3',BW:'ธนู — สู้ +2 (นักแม่นธนูยิงนำ 3 ดาเมจ)',GD:'ดาบทองต้องสาป — สู้ +5 แต่ทุกคนรู้ว่าคุณอยู่ไหน',MK:'ชุดปฐมพยาบาล — ใช้เองเมื่อ HP ต่ำหรือแผลหนัก: +5 HP หายพิษ รักษาแผล 1 จุด',FD:'เสบียง — กินเองเมื่ออาหารเหลือ ≤3 (+4)',RP:'เชือก — ข้ามน้ำปลอดภัย ดามขาที่หักได้',CM:'ผ้าพราง — ซ่อนตัวเก่งขึ้น 20%',TP:'กับดัก — ถ้าอยู่ที่เดิมหรือซ่อนตัว แล้วมีคนบุกมา เขาเหยียบกับดัก −3 HP ก่อนสู้ (ใช้แล้วหมด)'};
 const STD={'หมดสติ':'ทำอะไรไม่ได้ 1 รอบ ถ้ามีคนบุกมาจะตายทันที','ติดพิษ':'−1 HP ทุกรอบ จนกว่าจะใช้ชุดปฐมพยาบาลหรือเจอยาแก้','ภาพหลอน':'รอบหน้าอาจทำในสิ่งที่ไม่ได้เลือกในเหตุการณ์','กลืนไม่ลง':'กินอาหารไม่ได้ 2 รอบ'};
 const INJD={L:'เดินกะเผลก หนีไม่ได้ ใช้เชือกดามหรือยารักษา',A:'สู้ −2 หายเองใน 3 รอบ',B:'−1 HP ทุกรอบ ทิ้งรอยเลือด เกิน 3 รอบจะติดเชื้อ',R:'ฟื้นแรงช้าลง หายเองใน 4 รอบ',E:'มองไม่เห็นใครในโซน หายเองใน 2 รอบ',I:'−1 HP และ −1 อาหารทุกรอบ ต้องใช้ยารักษา'};
 const tipC=(lab,tip,cls)=>'<span class="chip tipc'+(cls?' '+cls:'')+'" tabindex="0">'+lab+'<span class="tip">'+tip+'</span></span>';
-function bagV(mt,s){const ed=G.ph==='pick'&&editing&&!G.duel&&!s.ko&&mt.alive;const b=sel.bag||{use:null,drop:[],take:null};const g=((G.gr||{})[mt.z])||[];
+function bagV(mt,s){const ed=G.ph==='pick'&&editing&&!G.duel&&!s.ko&&mt.alive;const b=sel.bag||{use:null,drop:[],take:null};const g=((G.gr||{})[me+'|'+mt.z])||[];
  let h='<div class="bag"><div class="bagh">กระเป๋า <span class="mute sm">'+mt.it.length+'/4</span></div>';
  h+=mt.it.length?mt.it.map((k,x)=>{const dr=b.drop.includes(x),us=b.use===k&&mt.it.indexOf(k)===x;return '<div class="bi'+(dr?' dr':'')+(us?' us':'')+'">'+tipC(ITEMS[k].n,ITD[k]||ITEMS[k].n)+(ed?((k==='MK'||k==='FD')?'<button class="mini'+(us?' on':'')+'" data-a="buse" data-v="'+k+'">'+(us?'จะใช้ ✓':'ใช้')+'</button>':'')+'<button class="mini'+(dr?' on':'')+'" data-a="bdrop" data-v="'+x+'">'+(dr?'จะทิ้ง ✓':'ทิ้ง')+'</button>':'')+'</div>'}).join(''):'<p class="sm mute">กระเป๋าว่าง</p>';
- if(g.length){const free=4-mt.it.length+b.drop.length;h+='<div class="bagh">ของบนพื้นที่นี่</div>'+[...new Set(g)].map(k=>{const tk=b.take===k;return '<div class="bi'+(tk?' us':'')+'">'+tipC(ITEMS[k].n,ITD[k]||ITEMS[k].n)+(g.filter(x=>x===k).length>1?' <span class="mute sm">×'+g.filter(x=>x===k).length+'</span>':'')+(ed?'<button class="mini'+(tk?' on':'')+'" data-a="btake" data-v="'+k+'" '+(free>0||tk?'':'disabled title="กระเป๋าเต็ม ทิ้งของก่อน"')+'>'+(tk?'จะหยิบ ✓':'หยิบ')+'</button>':'')+'</div>'}).join('')}
+ if(g.length){const free=4-mt.it.length+b.drop.length;h+='<div class="bagh">ของที่คุณซ่อนไว้ตรงนี้</div>'+[...new Set(g)].map(k=>{const tk=b.take===k;return '<div class="bi'+(tk?' us':'')+'">'+tipC(ITEMS[k].n,ITD[k]||ITEMS[k].n)+(g.filter(x=>x===k).length>1?' <span class="mute sm">×'+g.filter(x=>x===k).length+'</span>':'')+(ed?'<button class="mini'+(tk?' on':'')+'" data-a="btake" data-v="'+k+'" '+(free>0||tk?'':'disabled title="กระเป๋าเต็ม ทิ้งของก่อน"')+'>'+(tk?'จะหยิบ ✓':'หยิบ')+'</button>':'')+'</div>'}).join('')}
  if(ed&&(b.use||b.drop.length||b.take))h+='<p class="sm mute">จะทำตอนเริ่มรอบ หลังกดยืนยันการตัดสินใจ</p>';
  return h+'</div>'}
 const youT=x=>{const m=G&&G.T&&G.T.find(t=>t.id===me);return m&&m.n&&m.n.length>=2?String(x).split(m.n).join('คุณ'):String(x)};
