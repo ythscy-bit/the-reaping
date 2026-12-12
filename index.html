@@ -50,6 +50,14 @@ main,header{position:relative;z-index:1}
 .bi{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bi.dr>.chip{opacity:.45;text-decoration:line-through}.bi.us>.chip{border-color:var(--gold)}
 .mini{font:inherit;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}.mini.on{border-color:var(--gold);color:var(--gold)}.mini:disabled{opacity:.4;cursor:not-allowed}
 .log li.me{background:rgba(255,210,63,.11);box-shadow:inset 3px 0 0 #ffd23f;border-radius:6px;padding-left:10px;padding-right:6px}
+.dn{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:17px;padding:10px 14px;border-radius:10px;margin-bottom:12px}.dn small{font-weight:400;font-size:12px;opacity:.8}
+.dn.d{background:linear-gradient(90deg,rgba(255,190,80,.22),rgba(255,190,80,.05));color:#ffd58a;border:1px solid rgba(255,190,80,.35)}
+.dn.n{background:linear-gradient(90deg,rgba(90,120,255,.25),rgba(90,120,255,.05));color:#b9c8ff;border:1px solid rgba(120,150,255,.4)}
+.dnb{padding:2px 10px;border-radius:99px}.dnb.d{background:rgba(255,190,80,.18);color:#ffd58a}.dnb.n{background:rgba(110,140,255,.22);color:#c3d0ff}
+body.isday{background:radial-gradient(ellipse at 50% -30%,rgba(255,170,60,.22) 0,transparent 60%),#0b0907;background-attachment:fixed}
+body.isnight::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 33% 8%,#cfe 50%,transparent),radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 76% 12%,#dde 50%,transparent),radial-gradient(1px 1px at 88% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 22% 40%,#bcd 50%,transparent),radial-gradient(1.5px 1.5px at 67% 45%,#fff 50%,transparent),radial-gradient(1px 1px at 45% 35%,#fff 50%,transparent);opacity:.55}
+body.isnight .bar{border-bottom-color:#4a64d8}body.isday .bar{border-bottom-color:#d9902e}
+body.isnight .card{border-color:rgba(110,140,255,.18)}
 </style>
 <script>
 // ===== ใส่ค่า config ของ Firebase ตรงนี้ (คัดลอกจาก Firebase Console > Project settings > Your apps) =====
@@ -925,7 +933,7 @@ function mapSVG(o){o=o||{};const ar=ARENAS[o.ar||'j'];let extra='';
 const sndBtn=()=>'<button class="sndb" data-a="guide">วิธีเล่น</button><button class="sndb" data-a="snd" aria-pressed="'+snd+'">เสียง: '+(snd?'เปิด':'ปิด')+'</button>';
 const knownDead=t=>{if(t.alive||!G)return false;const mt=G.T.find(x=>x.id===me);if(G.status==='over'||!mt||!mt.alive)return true;if((G.ann||[]).includes(t.id))return true;const d=(G.deaths||[]).find(x=>x.id===t.id);return !!(d&&d.w&&d.w.includes(me))};
 function hud(){const h=$('#hud');if(!G){h.innerHTML=sndBtn();return}
- if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>'+ARENAS[G.arena].n+'</span><span>รอบ <b>'+G.round+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="nt">กลางคืน</b>':'กลางวัน')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':'ประกาศผล')+' <b id="tm"></b></span><span>รอด <b>'+al+'/'+G.T.length+'</b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
+ if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>'+ARENAS[G.arena].n+'</span><span>รอบ <b>'+G.round+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="dnb n">🌙 กลางคืน</b>':'<b class="dnb d">☀️ กลางวัน</b>')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':'ประกาศผล')+' <b id="tm"></b></span><span>รอด <b>'+al+'/'+G.T.length+'</b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
  else h.innerHTML=(local?'<span>โหมดเล่นคนเดียว</span>':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
 
 const SLOGAN='ซ่อน สู้ หรือตาย';
@@ -1012,7 +1020,7 @@ function gameV(){
   Rr=Rr.replace('card panel','card panel me-card');Rr+='<div class="who"><h2 class="pn">'+esc(mt.n)+'</h2>'+(tr?tipC(TN[tr][1],'ความสามารถลับ: '+TN[tr][2]):'')+'<span class="mute sm">'+dname(mt)+'</span></div>'+
    '<div class="minis">'+mini('HP',mt.hp,mt.mx,'var(--hp)')+mini(A.fd,mt.f,10,'var(--fd)')+mini('แรง',mt.e,10,'var(--en)')+'</div>'+
    bagV(mt,s)+'<div class="chips">'+stK.map(([x,d])=>tipC(x,d,'bad')).join('')+''+'</div>'+
-   '<p class="where">อยู่ที่ <b>'+zn(AR,mt.z)+'</b>'+(ally?' · พันธมิตร <b>'+esc(ally.n)+'</b>':'')+(grudge&&grudge.alive?' · คู่แค้น <b>'+esc(grudge.n)+'</b>':'')+'<br><span class="mute">'+(blind?'ตาพร่ามัว มองไม่เห็นใคร':zmates.length?'ที่นี่มีคนอื่นอีก <b>'+zmates.length+'</b> คน':'ไม่เห็นใครที่นี่')+'</span></p></div><div class="card panel dec">';
+   '<p class="where">อยู่ที่ <b>'+zn(AR,mt.z)+'</b>'+(ally?' · พันธมิตร <b>'+esc(ally.n)+'</b>':'')+(grudge&&grudge.alive?' · คู่แค้น <b>'+esc(grudge.n)+'</b>':'')+'<br><span class="mute">'+(blind?'ตาพร่ามัว มองไม่เห็นใคร':zmates.length?'ที่นี่มีคนอื่นอีก <b>'+zmates.length+'</b> คน':'ไม่เห็นใครที่นี่')+'</span></p></div><div class="card panel dec">'+(G.duel?'':NG?'<div class="dn n">🌙 กลางคืน · รอบ '+G.round+'<small>มืดลง เจอคนยากขึ้น · ต้องเลือกนอนหรือเฝ้ายาม</small></div>':'<div class="dn d">☀️ กลางวัน · รอบ '+G.round+'<small>'+(isNight(G.round+1)?'คืนนี้จะมาถึงในรอบหน้า':'')+'</small></div>');
   if(G.duel)Rr+=duelV(mt);
   else if(G.ph==='meet'){const ens=(G.enc||[]).filter(p=>p.a===me||p.b===me);
    if(!ens.length)Rr+='<div class="waiting"><h3>ไม่เจอใครในรอบนี้</h3><p class="sm mute">รอคนที่กำลังเผชิญหน้ากันอยู่…</p></div>';
@@ -1047,7 +1055,7 @@ function gameV(){
  Rr+='<div class="foot">'+(G.host===me?'<button class="ghost" data-a="pause">'+(G.pz?'เล่นต่อ':'หยุดชั่วคราว')+'</button><button class="ghost'+(endArm?' warn':'')+'" data-a="endgame">'+(endArm?'แตะอีกครั้งเพื่อจบเกม':'จบเกม')+'</button>':'')+'<span id="takeover" hidden><button data-a="takeover">รับเป็นโฮสต์แทน</button></span><button class="ghost" data-a="leave">ออกจากเกม</button></div></div>';
 
  const lg=(G.log||[]).filter(e=>spec||e.p||e.w.includes(me));const pub=lg.filter(e=>e.p),mine=lg.filter(e=>!e.p);
- const LOG='<div class="card"><h3>'+(G.ph==='rev'||G.ph==='meet'?'รอบที่ '+G.round:'รอบที่แล้ว')+'</h3>'+
+ const LOG='<div class="card"><h3>'+(G.ph==='rev'||G.ph==='meet'?'รอบที่ '+G.round+(isNight(G.round)?' · กลางคืน':' · กลางวัน'):'รอบที่แล้ว')+'</h3>'+
   (pub.length?'<ul class="log pubs">'+pub.map(e=>{const x=youT(e.t);return '<li'+(x.includes('คุณ')?' class="me"':'')+'>'+colN(esc(x))+'</li>'}).join('')+'</ul>':'')+
   (mine.length?'<ul class="log">'+mine.map(e=>'<li'+(youT(e.t).includes('คุณ')?' class="me"':'')+'>'+colN(esc(youT(e.t)))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
  const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.filter(t=>!knownDead(t)).length+'/'+T.length+' ยังไม่ประกาศว่าตาย</span></summary><div class="ros">'+T.slice().sort((a,b)=>knownDead(a)-knownDead(b)||a.d-b.d).map(t=>'<div class="tr'+(knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b> <span class="mute">'+dname(t)+'</span>'+
@@ -1065,7 +1073,7 @@ function overV(){const T=G.T,w=T.find(t=>t.id===G.win);const rows=(w?[{id:w.id,r
   return '<li'+(t.id===me?' style="font-weight:700"':'')+'>#'+(i+1)+' '+esc(t.n)+(t.fake?' (Capitol)':t.bot?' (บอท)':'')+' — '+((TN[G.traits[t.id]]||['','?'])[1])+' · ฆ่า '+t.k+(d.r!=='—'?' · ตายรอบ '+d.r+(k?' โดย '+esc(k.n):d.how==='worm'?' โดยหนอนทราย':''):'')+'</li>'}).join('')+'</ul></div></div></div>'}
 
 let animKey='',endArm=false;
-function render(){if(G&&G.ms)useMap(G);else useMap({ms:1});hud();const a=$('#app');const k=G?(G.status+G.round+G.ph):'home';const fresh=k!==animKey;animKey=k;a.classList.toggle('anim',fresh);document.body.classList.toggle('isnight',!!(G&&G.status==='play'&&isNight(G.round)));
+function render(){if(G&&G.ms)useMap(G);else useMap({ms:1});hud();const a=$('#app');const k=G?(G.status+G.round+G.ph):'home';const fresh=k!==animKey;animKey=k;a.classList.toggle('anim',fresh);document.body.classList.toggle('isnight',!!(G&&G.status==='play'&&isNight(G.round)&&!G.duel));document.body.classList.toggle('isday',!!(G&&G.status==='play'&&!isNight(G.round)&&!G.duel));
  if(fresh&&G)playFor(G);
  
  a.innerHTML=!G?homeV():G.status==='lobby'?lobbyV():G.status==='play'?gameV():overV();
