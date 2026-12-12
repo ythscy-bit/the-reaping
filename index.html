@@ -41,6 +41,8 @@ main,header{position:relative;z-index:1}
 #guide table{width:100%;border-collapse:collapse;font-size:14px}#guide td,#guide th{border-bottom:1px solid #26262c;padding:6px 8px;text-align:left;vertical-align:top}
 #guide th{color:#aaa;font-weight:600}#guide .gx{float:right}
 #guide ul{margin:4px 0;padding-left:20px}
+.stn b{display:block;font-weight:600}.stn small{display:block;font-size:12px;line-height:1.35;opacity:.72;font-weight:400;margin-top:3px}
+.enc+.enc{border-top:1px solid rgba(255,255,255,.1);margin-top:8px;padding-top:12px}.enc+.enc>p.mute.sm:first-child{display:none}
 </style>
 <script>
 // ===== ใส่ค่า config ของ Firebase ตรงนี้ (คัดลอกจาก Firebase Console > Project settings > Your apps) =====
@@ -216,21 +218,21 @@ span.bad{color:var(--acc);font-size:13px}
 <h3>2. ระวังตัว</h3>
 <table><tr><th>ตัวเลือก</th><th>ผล</th></tr>
 <tr><td>เดินปกติ</td><td>เจอคนได้ตามปกติ</td></tr>
-<tr><td>ซ่อน</td><td>ลดโอกาสที่จะเจอใคร ถ้ามี <i>กับดัก</i> แล้วมีคนบุกเข้ามาหา เขาจะเหยียบกับดัก</td></tr>
+<tr><td>ซ่อน</td><td>โอกาสถูกเจอลดลงประมาณครึ่งหนึ่ง (เงาซ่อนเก่งกว่า ยักษ์ซ่อนยาก ผ้าพรางช่วยได้) ถ้ามี <i>กับดัก</i> แล้วมีคนบุกเข้ามาหา เขาจะเหยียบกับดัก แต่งูและนกกลายพันธุ์ชอบหาคนที่ซ่อนอยู่</td></tr>
 <tr><td>แทงข้างหลัง</td><td>ขึ้นเมื่อพันธมิตรอยู่โซนเดียวกัน ลอบโจมตีแรงมาก ได้ของทั้งหมดถ้าเขาตาย แต่ผู้ชมจะจำว่าคุณเป็นคนทรยศ และอีกฝ่ายจะกลายเป็นคู่แค้น (สู้กับคุณได้ +2)</td></tr></table>
 
 <h3>3. คืนนี้ (เฉพาะกลางคืน)</h3>
 <table><tr><th>ตัวเลือก</th><th>ผล</th></tr>
 <tr><td>นอนหลับ</td><td>+2 แรง +1 HP และแผลหายเร็วขึ้น แต่ต้องอยู่ที่เดิม ถ้าโดนบุกขณะหลับจะสู้ −3 (ถ้าพันธมิตรเฝ้ายามอยู่ด้วยจะปลุกทัน)</td></tr>
-<tr><td>เฝ้ายาม</td><td>−1 แรง แต่ตอนสู้ได้ +1 และเดินทางได้</td></tr></table>
+<tr><td>เฝ้ายาม</td><td>−3 แรง แต่ตอนสู้ได้ +1 และเดินทางได้</td></tr></table>
 
 <h3>4. เดินไป</h3>
 <ul><li>ไปได้เฉพาะช่องที่ติดกัน หรืออยู่ที่เดิม</li>
 <li>ภูมิประเทศยากเสียแรง 2 ส่วนการข้ามน้ำถ้าไม่มี <i>เชือก</i> มีโอกาสโดนน้ำพัด (−1 HP)</li>
-<li>มองเห็นแค่ช่องรอบตัว (หน่วยสอดแนมเห็นไกลกว่า) ช่องที่เคยไปจะจำได้</li>
+<li>มองเห็นแผนที่แค่ช่องรอบตัว (หน่วยสอดแนมเห็นไกลกว่า) ช่องที่เคยไปจะจำได้</li><li>รู้แค่ว่าในช่องเดียวกับคุณมีคนอื่นกี่คน แต่ไม่รู้ว่าเป็นใคร จนกว่าจะเดินมาเจอกัน</li>
 <li>รอบแรก: อยู่ที่เดิมเพื่อแย่งของกลางสนาม หรือวิ่งหนีออกไป</li></ul>
 
-<h3>เผชิญหน้า</h3>
+<h3>เผชิญหน้า</h3><p class="sm">รอบหนึ่งอาจเจอได้มากกว่า 1 คน (สุ่ม) ต้องเลือกว่าจะทำอะไรกับแต่ละคน</p>
 <table><tr><th>ตัวเลือก</th><th>ผล</th></tr>
 <tr><td>สู้</td><td>บุกใส่อีกฝ่าย</td></tr>
 <tr><td>หนี</td><td>ถ้าโดนบุกจะพยายามวิ่งไปโซนข้าง ๆ (−2 แรง)</td></tr>
@@ -240,7 +242,7 @@ span.bad{color:var(--acc);font-size:13px}
 <h3>การต่อสู้</h3>
 <p>คะแนนแต่ละฝ่าย = อาวุธ + แรง/3 + ลูกเต๋า 1–6 + โบนัส ใครคะแนนสูงกว่าชนะ ฝ่ายแพ้เสีย HP (ห่างมากยิ่งเจ็บมาก) ถ้าสูสี ผู้ชนะก็เสีย 1 HP ด้วย ทั้งคู่เสียแรง 2 แตะที่คะแนนในผลการต่อสู้เพื่อดูรายละเอียด</p>
 <p class="sm">โบนัส: พันธมิตรอยู่ด้วย · เฝ้ายาม +1 · ถูกจู่โจมขณะหลับ −3 · แขนเจ็บ −2 · คู่แค้น +2</p>
-<p><b>ดวลรอบสุดท้าย</b> เมื่อเหลือ 2 คนแล้วเดินมาเจอกัน: เลือก โจมตี / ป้องกัน / หลอกล่อ (ป้องกันชนะโจมตี โจมตีชนะหลอกล่อ หลอกล่อชนะป้องกัน)</p>
+<p><b>ดวลรอบสุดท้าย</b> เมื่อเหลือ 2 คน ทั้งคู่จะถูกต้อนมากลางสนามแล้วดวลกันทันที (HP เท่าที่เหลืออยู่): เลือก โจมตี / ป้องกัน / หลอกล่อ (ป้องกันชนะโจมตี โจมตีชนะหลอกล่อ หลอกล่อชนะป้องกัน)</p>
 
 <h3>พันธมิตร</h3>
 <ul><li>แบ่งอาหารให้กันเมื่ออีกคนหิว</li><li>ทำแผลให้กัน</li><li>เฝ้ายามปลุกกันตอนกลางคืน</li><li>ช่วยกันตอนสู้ ถ้าอยู่โซนเดียวกัน</li><li>มีพันธมิตรได้ทีละ 1 คน และไม่มีวันแตกเอง เว้นแต่มีคนแทงข้างหลัง</li></ul>
@@ -283,7 +285,7 @@ span.bad{color:var(--acc);font-size:13px}
 <tr><td>นักวางกับดัก</td><td>ไม่โดนกับดัก หากับดักเจอง่าย กับดักของตัวเองแรงขึ้น</td></tr>
 <tr><td>นักแม่นธนู</td><td>ถ้ามีธนู ยิงนำ 3 ดาเมจก่อนสู้ทุกครั้ง หาธนูเจอง่าย</td></tr>
 <tr><td>คนดวงดี</td><td>บางครั้งได้ทอยเหตุการณ์ 2 ครั้ง เลือกผลที่ดีกว่า</td></tr>
-<tr><td>หน่วยสอดแนม</td><td>มองเห็นไกลขึ้น รู้ว่าทางไหนเสี่ยง ได้กลิ่นรอยเลือด</td></tr>
+<tr><td>หน่วยสอดแนม</td><td>มองเห็นแผนที่ไกลขึ้น รู้ว่าทางไหนเสี่ยง ได้กลิ่นรอยเลือด</td></tr>
 <tr><td>ขวัญใจผู้ชม</td><td>มีโอกาสได้ของจากสปอนเซอร์ทุกรอบ (ถ้าแทงข้างหลังพันธมิตร สปอนเซอร์จะเมินไปสักพัก)</td></tr></table>
 <p style="margin-top:16px"><button class="pri" data-a="guide">เข้าใจแล้ว</button></p>
 </div></div>
@@ -321,7 +323,7 @@ const ARENAS={
   z:{C:['ต้นไม้สายฟ้า','#9a7d1f'],R:['ชั่วโมงคลื่น','#2b6f8f'],F:['ชั่วโมงหมอก','#5d6b4a'],M:['ชั่วโมงลิง','#7a5a2a'],S:['ชั่วโมงฝนเลือด','#8a2f35'],V:['ชั่วโมงนก','#4a3f5e'],K:['ชั่วโมงสายฟ้า','#4f557a']}},
  y:{n:'เมืองร้าง',r:'มีกับดัก pod ซ่อนอยู่ทุกโซน ทุกเหตุการณ์มีโอกาสเหยียบ 15%',fd:'อาหาร',mu:['lizard','termite','wolf','zombie'],
   z:{C:['ลานกลางเมือง','#7a7a6a'],R:['สถานีรถไฟ','#4f6a7a'],F:['สวนสาธารณะ','#3f6b3f'],M:['ห้างร้าง','#8a6a4a'],S:['ลานจอดรถ','#5f5f5f'],V:['ท่อระบายน้ำ','#3f4a3a'],K:['ตึกระฟ้า','#4f5578']}},
- v:{n:'เกาะภูเขาไฟ',r:'ลาวาไหลลง สนามปิดเร็วกว่าปกติ เกมสั้นและดุ',fd:'อาหาร',mu:['birds','bat','eel','zombie'],
+ v:{n:'เกาะภูเขาไฟ',r:'ลาวาไหลลง หินร้อนร่วงจากฟ้า เกมดุเป็นพิเศษ',fd:'อาหาร',mu:['birds','bat','eel','zombie'],
   z:{C:['ปากปล่อง','#a8401f'],R:['ชายหาด','#9c8455'],F:['ป่าเถ้า','#55554a'],M:['หมู่บ้านร้าง','#7a5a3f'],S:['ท่าเรือ','#3f6a8a'],V:['ถ้ำลาวา','#7a2a1f'],K:['หน้าผาทะเล','#5f5555']}},
  g:{n:'สวนพิษ',r:'อาหารที่หาได้มีโอกาสมีพิษ 30% หมอฟื้น HP ได้มากขึ้น',fd:'อาหาร',mu:['snake','butterfly','wasp','eel','zombie'],
   z:{C:['น้ำพุกลาง','#3f7f90'],R:['บึงบัว','#3f8a6a'],F:['เขาวงกตพุ่มไม้','#2f5a2f'],M:['สวนกุหลาบ','#a03a52'],S:['ป่าเห็ด','#6a4f7a'],V:['เรือนกระจก','#4a7a6a'],K:['ซุ้มองุ่น','#5f3560']}}
@@ -451,7 +453,7 @@ const TRAITS=[
 ['trap','นักวางกับดัก','มองเห็นกับดักก่อนเหยียบ (ไม่โดนกับดักและ pod) หากับดักเจอง่ายขึ้น และกับดักที่วางเองแรง 5'],
 ['archer','นักแม่นธนู','ถ้ามีธนู ยิงนำ 3 ดาเมจทุกการต่อสู้ และหาธนูเจอง่ายขึ้น'],
 ['lucky','คนดวงดี','ครึ่งหนึ่งของเหตุการณ์ได้ทอยสองครั้ง เลือกผลที่ดีกว่า'],
-['scout','หน่วยสอดแนม','เห็นจำนวนคนในโซนข้าง ๆ รู้ว่าช้อยส์ไหนเสี่ยง ซ่อนตัวเก่งขึ้นเล็กน้อย และได้กลิ่นรอยเลือด'],
+['scout','หน่วยสอดแนม','มองเห็นแผนที่ไกลขึ้น รู้ว่าช้อยส์ไหนเสี่ยง ซ่อนตัวเก่งขึ้นเล็กน้อย และได้กลิ่นรอยเลือด'],
 ['fav','ขวัญใจผู้ชม','20% ได้ของจากสปอนเซอร์ทุกรอบ']];
 const TN=Object.fromEntries(TRAITS.map(t=>[t[0],t]));
 const STANCES=[['fight','สู้','บุกใส่คนที่เจอ'],['hide','ซ่อน','ลดโอกาสถูกเจอ'],['ally','ชวนเป็นพันธมิตร','ถ้าอีกฝ่ายชวนด้วย ได้เป็นพันธมิตร'],['flee','หนี','ถ้าโดนบุกจะวิ่งหนี']];
@@ -644,19 +646,19 @@ function resolve(S,stage){
   if(TR(t)==='fav'){t.s.nf=3;lg('ผู้ชมไม่ชอบคนทรยศ สปอนเซอร์เมิน '+t.n+' ไป 3 รอบ',[t.id])}});
  const fin=RL.every(z=>S.closed.includes(z));pairs=[];
  const zs={};A().forEach(t=>(zs[t.z]=zs[t.z]||[]).push(t));
- for(const z in zs){const g=shuffle(zs[z]),met=new Set();
-  for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const a=g[i],b=g[j];if(stabbed.has(a.id)||stabbed.has(b.id)||met.has(a.id)||met.has(b.id)||!a.alive||!b.alive||(a.al===b.id&&!two))continue;
+ for(const z in zs){const g=shuffle(zs[z]),mc={};
+  for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const a=g[i],b=g[j];if(stabbed.has(a.id)||stabbed.has(b.id)||!a.alive||!b.alive||(a.al===b.id&&!two))continue;const na=mc[a.id]||0,nb=mc[b.id]||0;if(na>=3||nb>=3)continue;
    let ch=S.round===1?(z==='C'?.5:.35):fin||two?1:.7;if(M.dark)ch*=.4;if(NG&&!fin)ch*=.75;const hf=two?0:fin?.5:1;if(a._p.hd)ch*=1-hideP(a)*hf;if(b._p.hd)ch*=1-hideP(b)*hf;
-   if(a.fake||b.fake)ch=Math.min(1,ch*1.5);
-   if(Math.random()<ch){met.add(a.id);met.add(b.id);
+   if(a.fake||b.fake)ch=Math.min(1,ch*1.5);const ex=Math.max(na,nb);if(ex&&!two)ch*=ex===1?.45:.2;
+   if(Math.random()<ch){mc[a.id]=na+1;mc[b.id]=nb+1;
     if(two&&!KO.has(a.id)&&!KO.has(b.id)){duelPair=[a.id,b.id];lg(a.n+' กับ '+b.n+' เดินมาเจอกัน! สองคนสุดท้ายต้องดวลกันให้รู้ผล',[],1)}
     else{const asl=x=>!!(KO.has(x.id)||(x._p.nt==='sleep'&&!guarded(x,x===a?b:a)));pairs.push({a:a.id,b:b.id,z,sa:asl(a)?1:0,sb:asl(b)?1:0})}}}}
   const need=pairs.some(p=>[[p.a,p.sa],[p.b,p.sb]].some(([id,sl])=>!sl&&!byId[id].bot&&byId[id].alive));
   if(need){if(deathsThis)L.splice(0,0,{t:'ปืนใหญ่ดัง '+deathsThis+' นัด',w:[],p:1});S.enc=pairs;S.Lp=L;S.log=L.slice();S.Mp=M;S.dth=deathsThis;S.koL=[...KO];S.two=two?1:0;S.dp=duelPair;S.ph='meet';S.dl=Date.now()+Math.max(30,Math.round(S.timer/2))*1000;return S}
  }else pairs=S.enc||[];
- pairs.forEach(p=>{const a=byId[p.a],b=byId[p.b];if(!a||!b||!a.alive||!b.alive)return;
+ pairs.forEach(p=>{const a=byId[p.a],b=byId[p.b];if(!a||!b||!a.alive||!b.alive)return;if(a.z!==b.z){lg(a.n+' กับ '+b.n+' คลาดกันไป',[a.id,b.id]);return}
   for(const[x,y,sl]of[[a,b,p.sa],[b,a,p.sb]]){const q=P[x.id];
-   if(sl)x._p.st='pass';else if(!x.bot&&q&&q.mr===S.round&&q.mok&&q.ec)x._p.st=q.ec;else{if(!x.bot)lg(x.n+' ลังเลจนหมดเวลา',[x.id]);x._p.st=x.bot?botMeet(S,x,y):'pass'}}
+   if(sl)x._p.st='pass';else if(!x.bot&&q&&q.mr===S.round&&q.mok&&(q.ecs&&q.ecs[y.id]||q.ec))x._p.st=q.ecs&&q.ecs[y.id]||q.ec;else{if(!x.bot)lg(x.n+' ลังเลจนหมดเวลา',[x.id]);x._p.st=x.bot?botMeet(S,x,y):'pass'}}
   if(a.alive&&b.alive)meet(a,b)});
  ['enc','Lp','Mp','dth','koL','two','dp'].forEach(k=>delete S[k]);
  // 4 clock hazard
@@ -742,7 +744,7 @@ function resolve(S,stage){
   if(tr==='medic'&&injN(t)){const k=cureOne(t);lg(t.n+' รักษา'+INJ[k][0]+'ของตัวเอง',[t.id])}
   if(t.al&&injN(t)){const al_=byId[t.al];if(al_&&al_.alive&&al_.z===t.z&&al_.e>=3&&!al_.s.ko){const k=cureOne(t);al_.e-=2;lg(al_.n+' ทำแผล'+INJ[k][0]+'ให้ '+t.n,[t.id,al_.id])}}
   t.e=clamp(t.e+(j.R!=null?1:(tr==='runner'?3:2)),0,10);
-  if(t._p&&t._p.nt==='sleep'){t.e=clamp(t.e+2,0,10);t.hp=Math.min(t.mx,t.hp+1);lg(t.n+' หลับพักผ่อน (+2 แรง, +1 HP)',[t.id])}else if(t._p&&t._p.nt==='watch'){t.e=clamp(t.e-1,0,10)}
+  if(t._p&&t._p.nt==='sleep'){t.e=clamp(t.e+2,0,10);t.hp=Math.min(t.mx,t.hp+1);lg(t.n+' หลับพักผ่อน (+2 แรง, +1 HP)',[t.id])}else if(t._p&&t._p.nt==='watch'){t.e=clamp(t.e-3,0,10)}
   if(t.hp>0&&(t.hp<=4||(t.s.p&&t.hp<=6)||['I','B','L'].some(k=>j[k]!=null))&&useIt(t,'MK')){t.hp=Math.min(t.mx,t.hp+5);const c=t.s.p;t.s.p=0;const k=cureOne(t);lg(t.n+' ใช้ชุดปฐมพยาบาล (+5 HP'+(c?', หายพิษ':'')+(k?', รักษา'+INJ[k][0]:'')+')',[t.id])}
   if(t.s.nf){t.s.nf--;if(!t.s.nf)delete t.s.nf}else if(tr==='fav'&&Math.random()<.2){const i=pick(RIT);lg('ผู้ชมรัก '+t.n+' — สปอนเซอร์ส่ง'+ITEMS[i].n+'มาให้'+give(t,i),[t.id])}
   chk(t,null,'upkeep')});
@@ -772,7 +774,8 @@ function resolve(S,stage){
  if(al.length<=1){S.status='over';S.win=al[0]?al[0].id:null;S.traits={};T.forEach(t=>S.traits[t.id]=TR(t)||'');lg(al[0]?(al[0].fake?'Capitol ชนะ... บรรณาการปลอมคือผู้รอดคนสุดท้าย':al[0].n+' คือผู้ชนะแห่งสนามประลอง!'):'ไม่มีใครรอดเลย...',[],1)}
  else{if(al.length===2&&!S.duel&&duelPair&&duelPair.every(id=>byId[id].alive)){S.duel={a:duelPair[0],b:duelPair[1],n:0,h:[]};al.forEach(t=>{t.al=null;if(t.s)delete t.s.ko});S.warn=[];S.fog=null;
    lg('รอบหน้า: ดวลรอบสุดท้ายระหว่าง '+byId[duelPair[0]].n+' กับ '+byId[duelPair[1]].n,[],1)}
-  else if(al.length===2&&!S.duel&&!two)lg('เหลือ 2 คนสุดท้าย! ใครเจอกันก่อนต้องดวลให้รู้ผล',[],1);
+  else if(al.length===2&&!S.duel){const[x,y]=al;S.duel={a:x.id,b:y.id,n:0,h:[]};al.forEach(t=>{t.al=null;if(t.s)delete t.s.ko;t.z='C'});S.warn=[];S.fog=null;
+   lg('เหลือ 2 คนสุดท้าย! Gamemaker ต้อนทั้งคู่มาที่'+ZA('C')+' — รอบหน้าดวลรอบสุดท้ายระหว่าง '+x.n+' กับ '+y.n,[],1)}
   S.ph='rev';S.dl=Date.now()+22000}
  return S;
 }
@@ -943,14 +946,16 @@ function duelV(mt){const d=G.duel,a=G.T.find(t=>t.id===d.a),b=G.T.find(t=>t.id==
  else if(G.ph==='pick')h+='<p class="mute">รอทั้งสองฝ่ายเลือก…</p>';
  if(d.h.length)h+='<ul class="log">'+d.h.slice().reverse().map((x,i)=>'<li>ครั้งที่ '+(d.n-i)+': '+(a.id===me?'คุณ':esc(a.n))+' '+DN[x.a]+' · '+(b.id===me?'คุณ':esc(b.n))+' '+DN[x.b]+'</li>').join('')+'</ul>';
  return h+'</div>'}
-const STH={walk:'เดินทางตามปกติ เจอคนได้ตามปกติ',pass:'ไม่ทำอะไร ถ้าอีกฝ่ายบุกก็ตั้งรับ',fight:'บุกใส่คนที่เจอ',hide:'หลบซ่อน ลดโอกาสที่จะเจอใคร',ally:'ถ้าอีกฝ่ายชวนด้วย ได้เป็นพันธมิตร',flee:'ถ้าโดนบุกจะพยายามวิ่งหนี',stab:'ลอบโจมตีพันธมิตรของตัวเอง',sleep:'+2 แรง +1 HP แต่ต้องอยู่กับที่ และถ้าโดนบุกจะเสียเปรียบ',watch:'−1 แรง แต่ตั้งรับได้ดีกว่า'};
+const EFX={walk:'เจอคนได้ตามปกติ',hide:'เจอคนยากขึ้น · มีกับดักจะดักคนที่บุกมา',stab:'ลอบแทงพันธมิตร ได้เปรียบมาก · จะถูกมองว่าทรยศ',sleep:'+2 แรง +1 HP · ต้องอยู่ที่เดิม · โดนบุกขณะหลับ −3',watch:'−3 แรง · สู้ +1 · เดินทางได้',fight:'บุกใส่ ทอยสู้กัน คะแนนสูงกว่าชนะ',flee:'ถ้าโดนบุก ลุ้นหนีไปโซนข้าง ๆ (−2 แรง)',ally:'ถ้าเขาชวนด้วย ได้เป็นพันธมิตร · ถ้าเขาบุก คุณเสียเปรียบ',pass:'ไม่ทำอะไร · ถ้าเขาบุกก็สู้ตามปกติ'};
+const SB=(k,l)=>'<b>'+l+'</b><small>'+EFX[k]+'</small>';
+const STH={walk:'เดินทางตามปกติ เจอคนได้ตามปกติ',pass:'ไม่ทำอะไร ถ้าอีกฝ่ายบุกก็ตั้งรับ',fight:'บุกใส่คนที่เจอ',hide:'หลบซ่อน ลดโอกาสที่จะเจอใคร',ally:'ถ้าอีกฝ่ายชวนด้วย ได้เป็นพันธมิตร',flee:'ถ้าโดนบุกจะพยายามวิ่งหนี',stab:'ลอบโจมตีพันธมิตรของตัวเอง',sleep:'+2 แรง +1 HP แต่ต้องอยู่กับที่ และถ้าโดนบุกจะเสียเปรียบ',watch:'−3 แรง แต่ตั้งรับได้ดีกว่า'};
 const youT=x=>{const m=G&&G.T&&G.T.find(t=>t.id===me);return m&&m.n&&m.n.length>=2?String(x).split(m.n).join('คุณ'):String(x)};
 function gameV(){
  const T=G.T,AR=G.arena,A=ARENAS[AR],mt=T.find(t=>t.id===me),alive=mt&&mt.alive,spec=!alive,tr=mt?mt.tr:null,scout=tr==='scout';const md=G.mod||{};
- const all=spec;const NG=isNight(G.round)&&!G.duel;const counts={};ZL.forEach(z=>counts[z]=all||(mt&&mt.z===z)||(scout&&alive&&adj(mt.z,z))?0:null);T.forEach(t=>{if(t.alive&&counts[t.z]!=null)counts[t.z]++});
+ const all=spec;const NG=isNight(G.round)&&!G.duel;const counts={};ZL.forEach(z=>counts[z]=all||(mt&&mt.z===z)?0:null);T.forEach(t=>{if(t.alive&&counts[t.z]!=null)counts[t.z]++});
  const two=!G.duel&&T.filter(t=>t.alive).length===2;
- const marks={};T.forEach(t=>{if(t.alive&&(has(t,'GD')||md.bounty===t.id||(all&&t.fake))){(marks[t.z]=marks[t.z]||[]).push((md.bounty===t.id?'ค่าหัว: ':has(t,'GD')?'ดาบทอง: ':'')+t.n)}});
- if(sel.r!==G.round){sel={r:G.round,act:null,st:null,nt:null,dc:null,ec:null,medit:false,mv:mt?mt.z:null,step:null};editing=true}
+ const marks={};T.forEach(t=>{if(t.alive&&(all||t.z===(mt&&mt.z))&&(has(t,'GD')||md.bounty===t.id||(all&&t.fake))){(marks[t.z]=marks[t.z]||[]).push((md.bounty===t.id?'ค่าหัว: ':has(t,'GD')?'ดาบทอง: ':'')+t.n)}});
+ if(sel.r!==G.round){sel={r:G.round,act:null,st:null,nt:null,dc:null,ec:null,ecs:{},medit:false,mv:mt?mt.z:null,step:null};editing=true}
  const myP=P[me];const sent=myP&&myP.r===G.round&&myP.ok;if(sent&&editing&&sel.fromSent!==G.round){editing=false;sel.fromSent=G.round}
  const r1=G.round===1,runOk=!r1||sel.act===2;
  const canMv=alive&&G.ph==='pick'&&editing&&runOk&&!(NG&&sel.nt==='sleep')?ZL.filter(z=>(!r1&&z===mt.z)||canGo(G,mt.z,z)):null;
@@ -977,18 +982,18 @@ function gameV(){
   Rr=Rr.replace('card panel','card panel me-card');Rr+='<div class="who"><h2 class="pn">'+esc(mt.n)+'</h2><span class="chip">'+(tr?TN[tr][1]:'')+'</span><span class="mute sm">'+dname(mt)+'</span></div>'+
    '<div class="minis">'+mini('HP',mt.hp,mt.mx,'var(--hp)')+mini(A.fd,mt.f,10,'var(--fd)')+mini('แรง',mt.e,10,'var(--en)')+'</div>'+
    '<div class="chips">'+mt.it.map(i=>'<span class="chip">'+ITEMS[i].n+'</span>').join('')+sts.map(x=>'<span class="chip bad">'+x+'</span>').join('')+(mt.it.length||sts.length?'':'<span class="sm mute">กระเป๋าว่าง</span>')+'</div>'+
-   '<p class="where">อยู่ที่ <b>'+zn(AR,mt.z)+'</b>'+(ally?' · พันธมิตร <b>'+esc(ally.n)+'</b>':'')+(grudge&&grudge.alive?' · คู่แค้น <b>'+esc(grudge.n)+'</b>':'')+'<br><span class="mute">'+(blind?'ตาพร่ามัว มองไม่เห็นใคร':zmates.length?'ที่นี่มี: '+zmates.map(t=>esc(t.n)+(t.tt&&t.tt.includes(me)?' <span class="bad">(เคยหักหลัง)</span>':'')).join(', '):'ไม่เห็นใครที่นี่')+'</span></p></div><div class="card panel dec">';
+   '<p class="where">อยู่ที่ <b>'+zn(AR,mt.z)+'</b>'+(ally?' · พันธมิตร <b>'+esc(ally.n)+'</b>':'')+(grudge&&grudge.alive?' · คู่แค้น <b>'+esc(grudge.n)+'</b>':'')+'<br><span class="mute">'+(blind?'ตาพร่ามัว มองไม่เห็นใคร':zmates.length?'ที่นี่มีคนอื่นอีก <b>'+zmates.length+'</b> คน':'ไม่เห็นใครที่นี่')+'</span></p></div><div class="card panel dec">';
   if(G.duel)Rr+=duelV(mt);
-  else if(G.ph==='meet'){const en=(G.enc||[]).find(p=>p.a===me||p.b===me);
-   if(!en)Rr+='<div class="waiting"><h3>ไม่เจอใครในรอบนี้</h3><p class="sm mute">รอคนที่กำลังเผชิญหน้ากันอยู่…</p></div>';
-   else{const oid=en.a===me?en.b:en.a,o=T.find(t=>t.id===oid),mine_s=en.a===me?en.sa:en.sb;const ow=o.it.slice().sort((p,q)=>(ITEMS[q].a||0)-(ITEMS[p].a||0))[0];
-    const info='<p class="sm">'+(ow&&ITEMS[ow].a?'ถือ'+ITEMS[ow].n:'มือเปล่า')+(o.tt&&o.tt.includes(me)?' · <span class="bad">เคยหักหลังพันธมิตร</span>':'')+'</p>';
-    if(mine_s)Rr+='<div class="note">'+(s.ko?'คุณหมดสติอยู่':'คุณหลับอยู่')+' ขณะที่ '+esc(o.n)+' เดินมาเจอ… ทำอะไรไม่ได้</div>';
-    else{const q=P[me];const sentM=q&&q.mr===G.round&&q.mok;
-     if(sentM&&!sel.medit)Rr+='<div class="waiting"><h3>เลือก '+STN[q.ec][1]+' แล้ว</h3><p class="sm mute">รออีกฝ่ายตัดสินใจ…</p><button data-a="medit">แก้ไข</button></div>';
-     else Rr+='<div class="enc"><p class="mute sm">เผชิญหน้า!</p><h3>คุณเจอ '+esc(o.n)+'</h3><p class="sm mute">ที่'+zn(AR,en.z)+'</p>'+info+
-      '<div class="stg two">'+['fight','flee','ally','pass'].map(k=>'<button class="stn'+(sel.ec===k?' on':'')+'" data-a="ec" data-v="'+k+'">'+STN[k][1]+'</button>').join('')+'</div><p class="hint">'+(sel.ec?STH[sel.ec]:'อีกฝ่ายก็กำลังตัดสินใจเหมือนกัน')+'</p></div>'+
-      '<button class="pri big2" data-a="msend" '+(sel.ec?'':'disabled')+'>ยืนยัน</button>'}}}
+  else if(G.ph==='meet'){const ens=(G.enc||[]).filter(p=>p.a===me||p.b===me);
+   if(!ens.length)Rr+='<div class="waiting"><h3>ไม่เจอใครในรอบนี้</h3><p class="sm mute">รอคนที่กำลังเผชิญหน้ากันอยู่…</p></div>';
+   else{const opp=en=>T.find(t=>t.id===(en.a===me?en.b:en.a));const act=ens.filter(en=>!(en.a===me?en.sa:en.sb));const q=P[me];const sentM=q&&q.mr===G.round&&q.mok;sel.ecs=sel.ecs||{};
+    ens.filter(en=>(en.a===me?en.sa:en.sb)).forEach(en=>{Rr+='<div class="note">'+(s.ko?'คุณหมดสติอยู่':'คุณหลับอยู่')+' ขณะที่ '+esc(opp(en).n)+' เดินมาเจอ… ทำอะไรไม่ได้</div>'});
+    if(act.length&&sentM&&!sel.medit)Rr+='<div class="waiting"><h3>ตัดสินใจแล้ว</h3><p class="sm">'+act.map(en=>{const o=opp(en),k=(q.ecs&&q.ecs[o.id])||q.ec;return esc(o.n)+': '+(k?STN[k][1]:'—')}).join(' · ')+'</p><p class="sm mute">รออีกฝ่ายตัดสินใจ…</p><button data-a="medit">แก้ไข</button></div>';
+    else if(act.length){if(act.length>1)Rr+='<p class="note">รอบนี้คุณเจอ '+act.length+' คน เลือกให้ครบทุกคน</p>';
+     act.forEach(en=>{const o=opp(en);const ow=o.it.slice().sort((p,q)=>(ITEMS[q].a||0)-(ITEMS[p].a||0))[0];const k=sel.ecs[o.id];
+      Rr+='<div class="enc"><p class="mute sm">เผชิญหน้า!</p><h3>คุณเจอ '+esc(o.n)+'</h3><p class="sm mute">ที่'+zn(AR,en.z)+'</p><p class="sm">'+(ow&&ITEMS[ow].a?'ถือ'+ITEMS[ow].n:'มือเปล่า')+(o.tt&&o.tt.includes(me)?' · <span class="bad">เคยหักหลังพันธมิตร</span>':'')+'</p>'+
+       '<div class="stg two">'+['fight','flee','ally','pass'].map(x=>'<button class="stn'+(k===x?' on':'')+'" data-a="ec" data-v="'+o.id+'|'+x+'">'+SB(x,STN[x][1])+'</button>').join('')+'</div></div>'});
+     const ok=act.every(en=>sel.ecs[opp(en).id]);Rr+='<button class="pri big2" data-a="msend" '+(ok?'':'disabled')+'>ยืนยัน</button>'}}}
   else if(G.ph==='pick'&&s.ko)Rr+='<div class="note">คุณหมดสติอยู่ รอบนี้ทำอะไรไม่ได้</div>';
   else if(G.ph==='pick'&&editing){const ev=EV[mt.ev];
    const steps=[['ev','เหตุการณ์'],['st','ระวังตัว']];if(NG)steps.push(['nt','คืนนี้']);if(runOk&&!(NG&&sel.nt==='sleep'))steps.push(['mv',r1?'วิ่งไปทาง':'เดินไป']);
@@ -998,9 +1003,9 @@ function gameV(){
    if(cur==='ev')Rr+='<h3>'+ev.t+'</h3><p class="sm mute">'+ev.d+'</p>'+(s.H?'<p class="sm bad">กำลังเห็นภาพหลอน ผลอาจไม่ตรงกับที่เลือก</p>':'')+
      ev.o.map((o,i)=>'<button class="opt'+(sel.act===i?' on':'')+'" data-a="act" data-v="'+i+'">'+o[0]+(scout?' <span class="tag '+(o[1].some(x=>score(x[1],null)<0)?'risk">เสี่ยง':'safe">ปลอดภัย')+'</span>':'')+'</button>').join('');
    else if(cur==='st'){const opts=['walk','hide'].concat(ally&&ally.alive&&ally.z===mt.z?['stab']:[]);
-     Rr+='<h3>ระวังตัวแค่ไหน</h3><div class="stg'+(opts.length>2?' three':' two')+'">'+opts.map(k=>'<button class="stn'+(sel.st===k?' on':'')+(k==='stab'?' stab':'')+'" data-a="st" data-v="'+k+'">'+STN[k][1]+'</button>').join('')+'</div><p class="hint">'+(sel.st?STH[sel.st]:'แตะเพื่อเลือก')+'</p>'}
+     Rr+='<h3>ระวังตัวแค่ไหน</h3><div class="stg'+(opts.length>2?' three':' two')+'">'+opts.map(k=>'<button class="stn'+(sel.st===k?' on':'')+(k==='stab'?' stab':'')+'" data-a="st" data-v="'+k+'">'+SB(k,STN[k][1])+'</button>').join('')+'</div><p class="hint">'+(sel.st?STH[sel.st]:'แตะเพื่อเลือก')+'</p>'}
    else if(cur==='mv')Rr+='<h3>'+(r1?'จะวิ่งหนีไปทางไหน':'จะไปไหนต่อ')+'</h3><div class="chips">'+canMv.map(z=>'<button class="mvb stn'+(sel.mv===z?' on':'')+'" data-a="mv" data-v="'+z+'">'+(z===mt.z?'อยู่ที่เดิม':zn(AR,z)+(mcost(G,z)>1?' · แรง 2':'')+(terr(G).w.includes(zb(z))?' · ข้ามน้ำ':''))+'</button>').join('')+'</div><p class="hint">แตะบนแผนที่ก็ได้ · ทางลำบากเสียแรง 2 · ข้ามน้ำไม่มีเชือกอาจถูกน้ำพัด'+(terr(G).b?' · '+terr(G).bn+'ระหว่าง'+zn(AR,terr(G).b[0])+'กับ'+zn(AR,terr(G).b[1]):'')+'</p>';
-   else if(cur==='nt')Rr+='<h3>คืนนี้จะทำอะไร</h3><div class="stg two">'+['sleep','watch'].map(k=>'<button class="stn'+(sel.nt===k?' on':'')+'" data-a="nt" data-v="'+k+'">'+(k==='sleep'?'นอนหลับ':'เฝ้ายาม')+'</button>').join('')+'</div><p class="hint">'+(sel.nt?STH[sel.nt]:'แตะเพื่อเลือก')+'</p>';
+   else if(cur==='nt')Rr+='<h3>คืนนี้จะทำอะไร</h3><div class="stg two">'+['sleep','watch'].map(k=>'<button class="stn'+(sel.nt===k?' on':'')+'" data-a="nt" data-v="'+k+'">'+SB(k,k==='sleep'?'นอนหลับ':'เฝ้ายาม')+'</button>').join('')+'</div><p class="hint">'+(sel.nt?STH[sel.nt]:'แตะเพื่อเลือก')+'</p>';
    else Rr+='<p class="ready">พร้อมแล้ว ตรวจดูด้านบน แล้วกดยืนยัน</p>';
    const done=steps.every(x=>val[x[0]]);
    {const ci=steps.findIndex(x=>x[0]===cur);if(ci>=0&&val[cur]){const nx=steps.slice(ci+1).find(x=>!val[x[0]])||steps[ci+1];if(nx)Rr+='<button class="nextb" data-a="step" data-v="'+nx[0]+'">ถัดไป: '+nx[1]+' →</button>';else if(done)Rr+='<p class="ready sm">ครบทุกข้อแล้ว กดยืนยันด้านล่างได้เลย</p>'}}
@@ -1045,7 +1050,7 @@ const H={
  act:v=>{sel.act=+v;sel.step='ev';if(G&&G.round===1&&sel.act!==2){const m=G.T.find(t=>t.id===me);sel.mv=m?m.z:sel.mv}render()},st:v=>{sel.st=v;sel.step='st';render()},step:v=>{sel.step=v;render()},
  mv:v=>{if(G&&G.status==='play'&&G.ph==='pick'&&editing){if(G.round===1&&sel.act!==2)return;if(sel.nt==='sleep'&&isNight(G.round)&&!G.duel)return;sel.mv=v;sel.step='mv';render()}},
  send:()=>{if(G.duel){if(!sel.dc)return;editing=false;sel.fromSent=G.round;savePick({r:G.round,dc:sel.dc,ok:1});return}const NG=isNight(G.round);if(sel.act==null||!sel.st||(NG&&!sel.nt))return;editing=false;sel.fromSent=G.round;savePick({r:G.round,act:sel.act,st:sel.st,mv:sel.mv,nt:NG?sel.nt:null,ok:1})},
- ec:v=>{sel.ec=v;render()},msend:()=>{if(!sel.ec||!G||G.ph!=='meet')return;sel.medit=false;savePick({mr:G.round,ec:sel.ec,mok:1})},medit:()=>{sel.medit=true;savePick({mok:0})},
+ ec:v=>{const[o,k]=String(v).split('|');sel.ecs=sel.ecs||{};sel.ecs[o]=k;render()},msend:()=>{if(!G||G.ph!=='meet')return;const e=sel.ecs||{};const ks=Object.keys(e);if(!ks.length)return;sel.medit=false;savePick({mr:G.round,ecs:e,ec:e[ks[0]],mok:1})},medit:()=>{sel.medit=true;savePick({mok:0})},
  nt:v=>{sel.nt=v;sel.step='nt';if(v==='sleep'){const m=G&&G.T.find(t=>t.id===me);if(m)sel.mv=m.z}render()},dc:v=>{sel.dc=v;render()},
  snd:()=>{snd=!snd;try{localStorage.setItem('arena.snd',snd?'1':'0')}catch(e){}au();if(snd)sfx.tick();hud()},
  edit:()=>{editing=true;savePick({ok:0})},
