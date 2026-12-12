@@ -43,6 +43,7 @@ main,header{position:relative;z-index:1}
 #guide ul{margin:4px 0;padding-left:20px}
 .stn b{display:block;font-weight:600}.stn small{display:block;font-size:12px;line-height:1.35;opacity:.72;font-weight:400;margin-top:3px}
 .enc+.enc{border-top:1px solid rgba(255,255,255,.1);margin-top:8px;padding-top:12px}.enc+.enc>p.mute.sm:first-child{display:none}
+.log b.you{color:#ffd23f;font-weight:800;text-shadow:0 0 8px rgba(255,210,63,.35)}.log .nm{font-weight:600}
 </style>
 <script>
 // ===== ใส่ค่า config ของ Firebase ตรงนี้ (คัดลอกจาก Firebase Console > Project settings > Your apps) =====
@@ -217,7 +218,7 @@ span.bad{color:var(--acc);font-size:13px}
 
 <h3>2. ระวังตัว</h3>
 <table><tr><th>ตัวเลือก</th><th>ผล</th></tr>
-<tr><td>เดินปกติ</td><td>เจอคนได้ตามปกติ แต่มีโอกาส 25% เก็บอาหาร (+2) หรือของได้ระหว่างทาง</td></tr>
+<tr><td>เดินปกติ</td><td>มีโอกาส 25% เก็บอาหาร (+2) หรือของได้ระหว่างทาง แต่เดินโจ่งแจ้ง โอกาสเจอคนสูงขึ้น 25%</td></tr>
 <tr><td>ซ่อน</td><td>ฟื้นแรงน้อยลง 1 และไม่ได้เก็บของระหว่างทาง แต่โอกาสถูกเจอลดลงประมาณครึ่งหนึ่ง (เงาซ่อนเก่งกว่า ยักษ์ซ่อนยาก ผ้าพรางช่วยได้) ถ้ามี <i>กับดัก</i> แล้วมีคนบุกเข้ามาหา เขาจะเหยียบกับดัก แต่งูและนกกลายพันธุ์ชอบหาคนที่ซ่อนอยู่</td></tr>
 <tr><td>แทงข้างหลัง</td><td>ขึ้นเมื่อพันธมิตรอยู่โซนเดียวกัน ลอบโจมตีแรงมาก ได้ของทั้งหมดถ้าเขาตาย แต่ผู้ชมจะจำว่าคุณเป็นคนทรยศ และอีกฝ่ายจะกลายเป็นคู่แค้น (สู้กับคุณได้ +2)</td></tr></table>
 
@@ -648,7 +649,7 @@ function resolve(S,stage){
  const zs={};A().forEach(t=>(zs[t.z]=zs[t.z]||[]).push(t));
  for(const z in zs){const g=shuffle(zs[z]),mc={};
   for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const a=g[i],b=g[j];if(stabbed.has(a.id)||stabbed.has(b.id)||!a.alive||!b.alive||(a.al===b.id&&!two))continue;const na=mc[a.id]||0,nb=mc[b.id]||0;if(na>=3||nb>=3)continue;
-   let ch=S.round===1?(z==='C'?.5:.35):fin||two?1:.7;if(M.dark)ch*=.4;if(NG&&!fin)ch*=.75;const hf=two?0:fin?.5:1;if(a._p.hd)ch*=1-hideP(a)*hf;if(b._p.hd)ch*=1-hideP(b)*hf;
+   let ch=S.round===1?(z==='C'?.5:.35):fin||two?1:.7;if(M.dark)ch*=.4;if(NG&&!fin)ch*=.75;const hf=two?0:fin?.5:1;if(a._p.hd)ch*=1-hideP(a)*hf;if(b._p.hd)ch*=1-hideP(b)*hf;if(!two){if(a._p.st==='walk')ch*=1.25;if(b._p.st==='walk')ch*=1.25;ch=Math.min(.95,ch)}
    if(a.fake||b.fake)ch=Math.min(1,ch*1.5);const ex=Math.max(na,nb);if(ex&&!two)ch*=ex===1?.45:.2;
    if(Math.random()<ch){mc[a.id]=na+1;mc[b.id]=nb+1;
     if(two&&!KO.has(a.id)&&!KO.has(b.id)){duelPair=[a.id,b.id];lg(a.n+' กับ '+b.n+' เดินมาเจอกัน! สองคนสุดท้ายต้องดวลกันให้รู้ผล',[],1)}
@@ -947,9 +948,13 @@ function duelV(mt){const d=G.duel,a=G.T.find(t=>t.id===d.a),b=G.T.find(t=>t.id==
  else if(G.ph==='pick')h+='<p class="mute">รอทั้งสองฝ่ายเลือก…</p>';
  if(d.h.length)h+='<ul class="log">'+d.h.slice().reverse().map((x,i)=>'<li>ครั้งที่ '+(d.n-i)+': '+(a.id===me?'คุณ':esc(a.n))+' '+DN[x.a]+' · '+(b.id===me?'คุณ':esc(b.n))+' '+DN[x.b]+'</li>').join('')+'</ul>';
  return h+'</div>'}
-const EFX={walk:'เจอคนได้ตามปกติ · 25% เก็บของหรืออาหารระหว่างทาง',hide:'เจอคนยากขึ้น · ฟื้นแรงน้อยลง 1 · มีกับดักจะดักคนที่บุกมา',stab:'ลอบแทงพันธมิตร ได้เปรียบมาก · จะถูกมองว่าทรยศ',sleep:'+2 แรง +1 HP · ต้องอยู่ที่เดิม · โดนบุกขณะหลับ −3',watch:'−3 แรง · สู้ +1 · เดินทางได้',fight:'บุกใส่ ทอยสู้กัน คะแนนสูงกว่าชนะ',flee:'ถ้าโดนบุก ลุ้นหนีไปโซนข้าง ๆ (−2 แรง)',ally:'ถ้าเขาชวนด้วย ได้เป็นพันธมิตร · ถ้าเขาบุก คุณเสียเปรียบ',pass:'ไม่ทำอะไร · ถ้าเขาบุกก็สู้ตามปกติ'};
+const EFX={walk:'25% เก็บของหรืออาหารระหว่างทาง · แต่เจอคนง่ายขึ้น',hide:'เจอคนยากขึ้น · ฟื้นแรงน้อยลง 1 · มีกับดักจะดักคนที่บุกมา',stab:'ลอบแทงพันธมิตร ได้เปรียบมาก · จะถูกมองว่าทรยศ',sleep:'+2 แรง +1 HP · ต้องอยู่ที่เดิม · โดนบุกขณะหลับ −3',watch:'−3 แรง · สู้ +1 · เดินทางได้',fight:'บุกใส่ ทอยสู้กัน คะแนนสูงกว่าชนะ',flee:'ถ้าโดนบุก ลุ้นหนีไปโซนข้าง ๆ (−2 แรง)',ally:'ถ้าเขาชวนด้วย ได้เป็นพันธมิตร · ถ้าเขาบุก คุณเสียเปรียบ',pass:'ไม่ทำอะไร · ถ้าเขาบุกก็สู้ตามปกติ'};
 const SB=(k,l)=>'<b>'+l+'</b><small>'+EFX[k]+'</small>';
 const STH={walk:'เดินทางตามปกติ เจอคนได้ตามปกติ',pass:'ไม่ทำอะไร ถ้าอีกฝ่ายบุกก็ตั้งรับ',fight:'บุกใส่คนที่เจอ',hide:'หลบซ่อน ลดโอกาสที่จะเจอใคร',ally:'ถ้าอีกฝ่ายชวนด้วย ได้เป็นพันธมิตร',flee:'ถ้าโดนบุกจะพยายามวิ่งหนี',stab:'ลอบโจมตีพันธมิตรของตัวเอง',sleep:'+2 แรง +1 HP แต่ต้องอยู่กับที่ และถ้าโดนบุกจะเสียเปรียบ',watch:'−3 แรง แต่ตั้งรับได้ดีกว่า'};
+const NCOL=['#7cc7ff','#ff9a8a','#9be38f','#d6a2ff','#ffb86b','#6fe3d2','#ff8fc8','#b8c4ff','#c9b6ff','#8fd0ff','#f2a2a2','#a6e8b8'];
+const colN=h=>{if(!G||!G.T)return h;const mt=G.T.find(t=>t.id===me);const ns=G.T.filter(t=>t.n&&t.n.length>=2&&!(mt&&t.id===mt.id)).map((t,i)=>[esc(t.n),i]);ns.sort((a,b)=>b[0].length-a[0].length);
+ const re=new RegExp('('+['คุณ'].concat(ns.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).join('|')+')','g');const ix=Object.fromEntries(ns.map(x=>[x[0],x[1]]));
+ return h.replace(re,m=>m==='คุณ'?'<b class="you">คุณ</b>':'<span class="nm" style="color:'+NCOL[G.T.findIndex(t=>esc(t.n)===m)%NCOL.length]+'">'+m+'</span>')};
 const youT=x=>{const m=G&&G.T&&G.T.find(t=>t.id===me);return m&&m.n&&m.n.length>=2?String(x).split(m.n).join('คุณ'):String(x)};
 function gameV(){
  const T=G.T,AR=G.arena,A=ARENAS[AR],mt=T.find(t=>t.id===me),alive=mt&&mt.alive,spec=!alive,tr=mt?mt.tr:null,scout=tr==='scout';const md=G.mod||{};
@@ -1019,8 +1024,8 @@ function gameV(){
 
  const lg=(G.log||[]).filter(e=>spec||e.p||e.w.includes(me));const pub=lg.filter(e=>e.p),mine=lg.filter(e=>!e.p);
  const LOG='<div class="card"><h3>'+(G.ph==='rev'||G.ph==='meet'?'รอบที่ '+G.round:'รอบที่แล้ว')+'</h3>'+
-  (pub.length?'<ul class="log pubs">'+pub.map(e=>'<li>'+esc(youT(e.t))+'</li>').join('')+'</ul>':'')+
-  (mine.length?'<ul class="log">'+mine.map(e=>'<li>'+esc(youT(e.t))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
+  (pub.length?'<ul class="log pubs">'+pub.map(e=>'<li>'+colN(esc(youT(e.t)))+'</li>').join('')+'</ul>':'')+
+  (mine.length?'<ul class="log">'+mine.map(e=>'<li>'+colN(esc(youT(e.t)))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
  const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.filter(t=>!knownDead(t)).length+'/'+T.length+' ยังไม่ประกาศว่าตาย</span></summary><div class="ros">'+T.slice().sort((a,b)=>knownDead(a)-knownDead(b)||a.d-b.d).map(t=>'<div class="tr'+(knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b> <span class="mute">'+dname(t)+'</span>'+
    (spec&&t.alive?'<br><span class="mute">'+zn(AR,t.z)+' · HP '+t.hp+'</span>':'')+'</div>').join('')+'</div></details>';
  const sk=G.sky&&G.sky.r===G.round&&G.ph==='rev'?G.sky:null;
