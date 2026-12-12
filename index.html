@@ -945,7 +945,7 @@ function mapSVG(o){o=o||{};const ar=ARENAS[o.ar||'j'];let extra='';
 const sndBtn=()=>'<button class="sndb" data-a="guide">วิธีเล่น</button><button class="sndb" data-a="snd" aria-pressed="'+snd+'">เสียง: '+(snd?'เปิด':'ปิด')+'</button>';
 const knownDead=t=>{if(t.alive||!G)return false;const mt=G.T.find(x=>x.id===me);if(G.status==='over'||!mt||!mt.alive)return true;if((G.ann||[]).includes(t.id))return true;const d=(G.deaths||[]).find(x=>x.id===t.id);return !!(d&&d.w&&d.w.includes(me))};
 function hud(){const h=$('#hud');if(!G){h.innerHTML=sndBtn();return}
- if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>'+ARENAS[G.arena].n+'</span><span>วันที่ <b>'+DAY(G.round)+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="dnb n">🌙 กลางคืน</b>':'<b class="dnb d">☀️ กลางวัน</b>')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':'ประกาศผล')+' <b id="tm"></b></span><span>รอด <b>'+al+'/'+G.T.length+'</b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
+ if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>'+ARENAS[G.arena].n+'</span><span>วันที่ <b>'+DAY(G.round)+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="dnb n">🌙 กลางคืน</b>':'<b class="dnb d">☀️ กลางวัน</b>')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':'ประกาศผล')+' <b id="tm"></b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
  else h.innerHTML=(local?'<span>โหมดเล่นคนเดียว</span>':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
 
 const SLOGAN='ซ่อน สู้ หรือตาย';
@@ -1078,7 +1078,7 @@ function gameV(){
  const LOG='<div class="card"><h3>'+(G.ph==='rev'||G.ph==='meet'?'วันที่ '+DAY(G.round)+(isNight(G.round)?' · กลางคืน':' · กลางวัน'):'ก่อนหน้านี้')+'</h3>'+
   (pub.length?'<ul class="log pubs">'+pub.map(e=>{const x=youT(e.t);return '<li'+(isMe(x)?' class="me"':'')+'>'+colN(esc(x))+'</li>'}).join('')+'</ul>':'')+
   (mine.length?'<ul class="log">'+mine.map(e=>'<li'+(isMe(youT(e.t))?' class="me"':'')+'>'+colN(esc(youT(e.t)))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
- const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.filter(t=>!knownDead(t)).length+'/'+T.length+' ยังไม่ประกาศว่าตาย</span></summary><div class="ros">'+T.slice().sort((a,b)=>knownDead(a)-knownDead(b)||a.d-b.d).map(t=>'<div class="tr'+(knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b> <span class="mute">'+dname(t)+'</span>'+
+ const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.length+' คนเริ่มเกม</span></summary><div class="ros">'+T.slice().sort((a,b)=>knownDead(a)-knownDead(b)||a.d-b.d).map(t=>'<div class="tr'+(knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b> <span class="mute">'+dname(t)+'</span>'+
    (spec&&t.alive?'<br><span class="mute">'+zn(AR,t.z)+' · HP '+t.hp+'</span>':'')+'</div>').join('')+'</div></details>';
  const sk=G.sky&&G.sky.r===G.round&&G.ph==='rev'?G.sky:null;
  const SKY=sk?'<div class="card sky"><h3>ใบหน้าบนท้องฟ้า</h3>'+(sk.ids.length?'<div class="faces">'+sk.ids.map(id=>{const t=T.find(x=>x.id===id);return '<div class="face"><b>'+esc(t.n)+'</b><span>'+dname(t)+'</span></div>'}).join('')+'</div>':'<p class="mute">วันนี้ไม่มีใครจากไป</p>')+'</div>':'';
