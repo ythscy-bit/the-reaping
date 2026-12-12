@@ -58,6 +58,7 @@ body.isday{background:radial-gradient(ellipse at 50% -30%,rgba(255,170,60,.22) 0
 body.isnight::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 33% 8%,#cfe 50%,transparent),radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 76% 12%,#dde 50%,transparent),radial-gradient(1px 1px at 88% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 22% 40%,#bcd 50%,transparent),radial-gradient(1.5px 1.5px at 67% 45%,#fff 50%,transparent),radial-gradient(1px 1px at 45% 35%,#fff 50%,transparent);opacity:.55}
 body.isnight .bar{border-bottom-color:#4a64d8}body.isday .bar{border-bottom-color:#d9902e}
 body.isnight .card{border-color:rgba(110,140,255,.18)}
+.watchl{margin:8px 0 4px}.povc{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}.povc .pn{font-size:18px;margin:0}
 </style>
 <script>
 // ===== ใส่ค่า config ของ Firebase ตรงนี้ (คัดลอกจาก Firebase Console > Project settings > Your apps) =====
@@ -213,7 +214,7 @@ span.bad{color:var(--acc);font-size:13px}
 <div id="toast" role="status"></div><div id="guide" hidden><div class="gbox">
 <button class="ghost gx" data-a="guide">ปิด ✕</button>
 <h2>วิธีเล่น</h2>
-<p class="mute">ผู้เล่นทุกคนเป็นบรรณาการในสนามประลอง เลือกทางรอดไปทีละรอบ คนสุดท้ายที่ยังหายใจคือผู้ชนะ คนที่ตายแล้วดูต่อได้อย่างเดียว</p>
+<p class="mute">ผู้เล่นทุกคนเป็นบรรณาการในสนามประลอง เลือกทางรอดไปทีละรอบ คนสุดท้ายที่ยังหายใจคือผู้ชนะ คนที่ตายแล้วดูต่อได้อย่างเดียว และเลือกติดตามบรรณาการคนไหนก็ได้ เพื่อดูแผนที่และรายงานจากมุมของเขา</p>
 
 <h3>ค่าพลังของคุณ</h3>
 <table><tr><th>ค่า</th><th>ความหมาย</th></tr>
@@ -995,11 +996,13 @@ function bagV(mt,s){const ed=G.ph==='pick'&&editing&&!G.duel&&!s.ko&&mt.alive;co
  if(ed&&(b.use||b.drop.length||b.take))h+='<p class="sm mute">จะทำตอนเริ่มรอบ หลังกดยืนยันการตัดสินใจ</p>';
  return h+'</div>'}
 const youT=x=>{const m=G&&G.T&&G.T.find(t=>t.id===me);return m&&m.n&&m.n.length>=2?String(x).split(m.n).join('คุณ'):String(x)};
+let watchId=null;
 function gameV(){
  const T=G.T,AR=G.arena,A=ARENAS[AR],mt=T.find(t=>t.id===me),alive=mt&&mt.alive,spec=!alive,tr=mt?mt.tr:null,scout=tr==='scout';const md=G.mod||{};
- const all=spec;const NG=isNight(G.round)&&!G.duel;const counts={};ZL.forEach(z=>counts[z]=all||(mt&&mt.z===z)?0:null);T.forEach(t=>{if(t.alive&&counts[t.z]!=null)counts[t.z]++});
+ const pv=spec&&watchId?T.find(t=>t.id===watchId):null;const ref=alive?mt:(pv&&pv.alive?pv:null);const rsc=ref&&TR(ref)==='scout';
+ const all=spec&&!ref;const NG=isNight(G.round)&&!G.duel;const counts={};ZL.forEach(z=>counts[z]=all||(ref&&ref.z===z)?0:null);T.forEach(t=>{if(t.alive&&counts[t.z]!=null)counts[t.z]++});
  const two=!G.duel&&T.filter(t=>t.alive).length===2;
- const marks={};T.forEach(t=>{if(t.alive&&(all||t.z===(mt&&mt.z))&&(has(t,'GD')||md.bounty===t.id||(all&&t.fake))){(marks[t.z]=marks[t.z]||[]).push((md.bounty===t.id?'ค่าหัว: ':has(t,'GD')?'ดาบทอง: ':'')+t.n)}});
+ const marks={};T.forEach(t=>{if(t.alive&&(all||t.z===(ref&&ref.z))&&(has(t,'GD')||md.bounty===t.id||(all&&t.fake))){(marks[t.z]=marks[t.z]||[]).push((md.bounty===t.id?'ค่าหัว: ':has(t,'GD')?'ดาบทอง: ':'')+t.n)}});
  if(sel.r!==G.round){sel={r:G.round,act:null,st:null,nt:null,dc:null,ec:null,ecs:{},bag:{use:null,drop:[],take:null},medit:false,mv:mt?mt.z:null,step:null};editing=true}
  const myP=P[me];const sent=myP&&myP.r===G.round&&myP.ok;if(sent&&editing&&sel.fromSent!==G.round){editing=false;sel.fromSent=G.round}
  const r1=G.round===1,runOk=!r1||sel.act===2;
@@ -1016,11 +1019,16 @@ function gameV(){
  if(md.cut)notes.push('ทาง '+zn(AR,md.cut[0])+'–'+zn(AR,md.cut[1])+' พัง');
  if(G.fog)notes.push('หมอกพิษ: '+zn(AR,G.fog.z));if(md.refill)notes.push('คอร์นูโคเปียเติมของ');if(G.pair)notes.push('คนเขตเดียวกันไม่ทำร้ายกัน');
  if(G.round===4)notes.push('Gamemaker เริ่มจับตาสนามแล้ว');
- const L='<div class="card mapc'+(NG?' night':'')+'">'+mapSVG({ar:AR,closed:G.closed,vis:alive?new Set(ZL.filter(z=>hdist(z,mt.z)<=(scout?2:1))):null,mem:alive?new Set(mt.seen||[]):null,blk:terr(G).b,counts,warn:G.warn,me:alive?mt.z:null,can:canMv,sel:canMv?sel.mv:null,marks,fog:G.fog&&G.fog.z,cut:md.cut})+
+ const L='<div class="card mapc'+(NG?' night':'')+'">'+mapSVG({ar:AR,closed:G.closed,vis:ref?new Set(ZL.filter(z=>hdist(z,ref.z)<=(rsc?2:1))):null,mem:ref?new Set(ref.seen||[]):null,blk:terr(G).b,counts,warn:G.warn,me:ref?ref.z:null,can:canMv,sel:canMv?sel.mv:null,marks,fog:G.fog&&G.fog.z,cut:md.cut})+
   (notes.length?'<div class="notes">'+notes.map(n=>'<div class="note">'+n+'</div>').join('')+'</div>':'')+'</div>';
 
  let Rr='<div class="card panel">';
- if(spec){const dd=mt&&G.deaths.find(d=>d.id===me);if(G.ph==='meet')Rr+='<p class="note">กำลังเผชิญหน้ากัน '+(G.enc||[]).length+' คู่</p>';Rr+='<h2 class="pn">'+(mt?'คุณตายในรอบที่ '+(dd?dd.r:'?'):'โหมดผู้ชม')+'</h2><p class="mute sm">ดูได้อย่างเดียว · เห็นทุกคนและทุกเหตุการณ์</p>'+(G.duel?duelV(null):'')}
+ if(spec){const dd=mt&&G.deaths.find(d=>d.id===me);if(G.ph==='meet')Rr+='<p class="note">กำลังเผชิญหน้ากัน '+(G.enc||[]).length+' คู่</p>';Rr+='<h2 class="pn">'+(mt?'คุณตายในรอบที่ '+(dd?dd.r:'?'):'โหมดผู้ชม')+'</h2><p class="mute sm">ดูได้อย่างเดียว · เลือกติดตามบรรณาการเพื่อดูเกมจากมุมของเขา</p>'+
+   '<div class="chips watchl"><button class="mini'+(pv?'':' on')+'" data-a="watch" data-v="">ดูทุกคน</button>'+T.filter(t=>t.alive).map(t=>'<button class="mini'+(pv&&pv.id===t.id?' on':'')+'" data-a="watch" data-v="'+t.id+'">'+esc(t.n)+'</button>').join('')+'</div>';
+   if(pv){const ps=pv.s||{};const mini2=(l,v,m,c)=>'<div class="mb"><span>'+l+'</span><i><b style="width:'+clamp(v/m*100,0,100)+'%;background:'+c+'"></b></i><em>'+v+'</em></div>';
+    Rr+='<div class="povc"><div class="who"><h3 class="pn">กำลังติดตาม '+esc(pv.n)+'</h3>'+(TR(pv)?tipC(TN[TR(pv)][1],'ความสามารถลับ: '+TN[TR(pv)][2]):'')+'<span class="mute sm">'+dname(pv)+'</span></div>'+
+     (pv.alive?'<div class="minis">'+mini2('HP',Math.max(0,pv.hp),pv.mx,'var(--hp)')+mini2(A.fd,pv.f,10,'var(--fd)')+mini2('แรง',pv.e,10,'var(--en)')+'</div><div class="chips">'+pv.it.map(i=>tipC(ITEMS[i].n,ITD[i]||ITEMS[i].n)).join('')+[ps.ko&&'หมดสติ',ps.p&&'ติดพิษ',ps.H&&'ภาพหลอน'].filter(Boolean).map(x=>tipC(x,STD[x],'bad')).join('')+Object.keys(pv.j||{}).map(k=>tipC(INJ[k][0],'บาดแผล: '+INJD[k],'bad')).join('')+'</div><p class="where">อยู่ที่ <b>'+zn(AR,pv.z)+'</b>'+(pv.al?' · พันธมิตร <b>'+esc((T.find(t=>t.id===pv.al)||{}).n||'')+'</b>':'')+'</p>':'<p class="bad">'+esc(pv.n)+' ตายแล้ว</p>')+'</div>'}
+   Rr+=(G.duel?duelV(null):'')}
  else{const zmates=T.filter(t=>t.alive&&t.z===mt.z&&t.id!==me);const ally=mt.al&&T.find(t=>t.id===mt.al);const grudge=mt.gr&&T.find(t=>t.id===mt.gr);const s=mt.s||{};
   const sts=[s.ko&&'หมดสติ',s.p&&'ติดพิษ',s.H&&'ภาพหลอน',s.N&&'กลืนไม่ลง'].filter(Boolean).concat(Object.keys(mt.j||{}).map(k=>INJ[k][0]));const stK=[s.ko&&'หมดสติ',s.p&&'ติดพิษ',s.H&&'ภาพหลอน',s.N&&'กลืนไม่ลง'].filter(Boolean).map(x=>[x,STD[x]]).concat(Object.keys(mt.j||{}).map(k=>[INJ[k][0],'บาดแผล: '+INJD[k]+(injN(mt)>=2?' · แผลครบ 3 จุดจะหมดสติ':'')]));const blind=mt.j&&mt.j.E!=null;
   const MBT={HP:'พลังชีวิต เหลือ 0 = ตาย',แรง:'ฟื้นทุกรอบ ใช้เดินทางลำบาก วิ่งหนี และสู้ (ทุก 3 แรง = สู้ +1)'};const mini=(l,v,m,c)=>'<div class="mb tipc" tabindex="0"><span>'+l+'</span><i><b style="width:'+clamp(v/m*100,0,100)+'%;background:'+c+'"></b></i><em>'+v+'</em><span class="tip">'+(MBT[l]||'ลดทุกรอบ ถ้าเหลือ 0 เสีย 2 HP ต่อรอบ')+'</span></div>';
@@ -1061,10 +1069,10 @@ function gameV(){
  if(G.host===me&&G.ph==='rev')Rr+='<button data-a="skip">เริ่มรอบถัดไปเลย</button> ';
  Rr+='<div class="foot">'+(G.host===me?'<button class="ghost" data-a="pause">'+(G.pz?'เล่นต่อ':'หยุดชั่วคราว')+'</button><button class="ghost'+(endArm?' warn':'')+'" data-a="endgame">'+(endArm?'แตะอีกครั้งเพื่อจบเกม':'จบเกม')+'</button>':'')+'<span id="takeover" hidden><button data-a="takeover">รับเป็นโฮสต์แทน</button></span><button class="ghost" data-a="leave">ออกจากเกม</button></div></div>';
 
- const lg=(G.log||[]).filter(e=>spec||e.p||e.w.includes(me));const pub=lg.filter(e=>e.p),mine=lg.filter(e=>!e.p);
+ const lg=(G.log||[]).filter(e=>(spec&&!pv)||e.p||e.w.includes(pv?pv.id:me));const hiN=pv?pv.n:null;const isMe=x=>x.includes('คุณ')||(hiN&&x.includes(hiN));const pub=lg.filter(e=>e.p),mine=lg.filter(e=>!e.p);
  const LOG='<div class="card"><h3>'+(G.ph==='rev'||G.ph==='meet'?'รอบที่ '+G.round+(isNight(G.round)?' · กลางคืน':' · กลางวัน'):'รอบที่แล้ว')+'</h3>'+
-  (pub.length?'<ul class="log pubs">'+pub.map(e=>{const x=youT(e.t);return '<li'+(x.includes('คุณ')?' class="me"':'')+'>'+colN(esc(x))+'</li>'}).join('')+'</ul>':'')+
-  (mine.length?'<ul class="log">'+mine.map(e=>'<li'+(youT(e.t).includes('คุณ')?' class="me"':'')+'>'+colN(esc(youT(e.t)))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
+  (pub.length?'<ul class="log pubs">'+pub.map(e=>{const x=youT(e.t);return '<li'+(isMe(x)?' class="me"':'')+'>'+colN(esc(x))+'</li>'}).join('')+'</ul>':'')+
+  (mine.length?'<ul class="log">'+mine.map(e=>'<li'+(isMe(youT(e.t))?' class="me"':'')+'>'+colN(esc(youT(e.t)))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
  const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.filter(t=>!knownDead(t)).length+'/'+T.length+' ยังไม่ประกาศว่าตาย</span></summary><div class="ros">'+T.slice().sort((a,b)=>knownDead(a)-knownDead(b)||a.d-b.d).map(t=>'<div class="tr'+(knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b> <span class="mute">'+dname(t)+'</span>'+
    (spec&&t.alive?'<br><span class="mute">'+zn(AR,t.z)+' · HP '+t.hp+'</span>':'')+'</div>').join('')+'</div></details>';
  const sk=G.sky&&G.sky.r===G.round&&G.ph==='rev'?G.sky:null;
@@ -1087,6 +1095,7 @@ function render(){if(G&&G.ms)useMap(G);else useMap({ms:1});hud();const a=$('#app
  const tm=$('#tm');if(tm&&G&&G.dl)tm.textContent=Math.max(0,Math.ceil((G.dl-Date.now())/1000))+' วิ'}
 
 const H={
+ watch:v=>{watchId=v||null;render()},
  buse:v=>{if(!editing)return;const b=sel.bag;b.use=b.use===v?null:v;render()},
  bdrop:v=>{if(!editing)return;const b=sel.bag,x=+v;b.drop=b.drop.includes(x)?b.drop.filter(y=>y!==x):b.drop.concat([x]);render()},
  btake:v=>{if(!editing)return;const b=sel.bag;b.take=b.take===v?null:v;render()},
