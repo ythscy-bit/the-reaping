@@ -227,7 +227,7 @@ span.bad{color:var(--acc);font-size:13px}
 <ul><li><b>วางแผน</b> เลือกให้ครบ แล้วกดยืนยัน (กดที่ข้อด้านบนเพื่อย้อนกลับไปแก้ได้)</li>
 <li><b>เผชิญหน้า</b> ถ้าคุณเดินไปเจอใครบางคน จะได้เลือกว่าจะทำอะไรกับเขา</li>
 <li><b>ประกาศผล</b> อ่านสิ่งที่เกิดขึ้นกับคุณ ก่อนรอบใหม่เริ่ม</li></ul>
-<p class="sm mute">รอบคี่เป็นกลางวัน รอบคู่เป็นกลางคืน</p>
+<p class="sm mute">หนึ่งวันมี 2 รอบ: กลางวันกับกลางคืน (ตัวเลข "รอบ" ในคู่มือนับทีละช่วงกลางวัน/กลางคืน)</p>
 
 <h3>1. เหตุการณ์</h3>
 <p>ทุกรอบจะเจอสถานการณ์ตามพื้นที่ที่อยู่ ให้เลือก 1 ทาง ผลมีโอกาสดีหรือร้าย อาจได้ของ อาหาร แรง หรือเสีย HP ทางที่ได้ของดีมักเสี่ยงกว่า</p>
@@ -284,7 +284,7 @@ span.bad{color:var(--acc);font-size:13px}
 <p class="sm">ได้แผลครบ 3 จุดเมื่อไหร่ หมดสติ 1 รอบ · นอนหลับช่วยให้แผลหายเร็วขึ้น</p>
 
 <h3>สนามและภัยต่าง ๆ</h3>
-<ul><li><b>ปิดพื้นที่:</b> ตั้งแต่รอบ 3 Gamemaker จะประกาศล่วงหน้า 1 รอบว่าโซนไหนจะถูกปิด (สุ่มได้ทุกโซน รวมถึงคอร์นูโคเปียหลังรอบ 6 ช่วงแรกทุก 2 รอบ หลังรอบ 8 ทุกรอบ) ใครยังอยู่ตอนปิดจะถูกไล่ออกมาและเสีย 2 HP คนที่อยู่โซนอื่นไม่โดน</li>
+<ul><li><b>ปิดพื้นที่:</b> ตั้งแต่กลางคืนวันแรก Gamemaker จะประกาศล่วงหน้า 1 รอบว่าโซนไหนจะถูกปิด (สุ่มได้ทุกโซน รวมถึงคอร์นูโคเปียตั้งแต่วันที่ 4 · ช่วงแรกปิดวันละครั้ง ตั้งแต่วันที่ 4 ปิดทุกรอบ) ใครยังอยู่ตอนปิดจะถูกไล่ออกมาและเสีย 2 HP คนที่อยู่โซนอื่นไม่โดน</li>
 <li><b>ตัวกลายพันธุ์ และกลลวงของ Gamemaker</b> เริ่มตั้งแต่กลางเกม และจะหนักขึ้นถ้าไม่มีใครตายหลายรอบ</li>
 <li><b>คอร์นูโคเปีย</b> เป็นลานโล่ง ซ่อนตัวได้ผลแค่ครึ่งเดียว โอกาสเจอคนสูงขึ้น 50%</li><li><b>งานเลี้ยง</b> ประกาศในรอบ 4 จัดกลางสนามในรอบ 5 มีของดีแต่คนจะมาเยอะ</li>
 <li><b>เสียงปืนใหญ่</b> ดังทันทีเมื่อมีคนตาย 1 นัดต่อ 1 คน ชื่อและหน้าจะขึ้นบนท้องฟ้าตอนกลางคืน (ยกเว้นคุณเห็นกับตา)</li></ul>
@@ -542,7 +542,7 @@ function chooseEv(S,t){if(S.round===1)return'bb';if(S.feast===S.round&&t.z==='C'
  const r=Math.random();const pool=r<.45?zz:(ngt.length&&r<.7?ngt:gen);
  let l=pool.filter(k=>!h.includes(k));if(!l.length)l=zz.concat(gen,ngt).filter(k=>!h.includes(k));if(!l.length)l=zz;
  const k=pick(l);t.evh=h.concat([k]).slice(-14);return k}
-const isNight=r=>r%2===0;
+const isNight=r=>r%2===0;const DAY=r=>Math.ceil(r/2);
 const markSeen=S=>{(S.T||[]).forEach(t=>{if(!t.alive||t.bot)return;const r=TR(t)==='scout'?2:1;const sn=new Set(t.seen||[]),kc=new Set(t.kc||[]);ZL.forEach(z=>{if(hdist(z,t.z)<=r){sn.add(z);if((S.closed||[]).includes(z))kc.add(z)}});t.seen=[...sn];t.kc=[...kc]})};
 function nextRound(S){useMap(S);markSeen(S);if(S.duel){S.round++;S.ph='pick';S.dl=Date.now()+Math.max(25,Math.round(S.timer/2))*1000;return}S.round++;S.ph='pick';S.dl=Date.now()+S.timer*1000;S.T.forEach(t=>{if(t.alive)t.ev=chooseEv(S,t)})}
 
@@ -791,7 +791,7 @@ function resolve(S,stage){
  // close zones announced last round, then announce the next ones (every 2 rounds from round 3)
  const evac=()=>A().forEach(t=>{if(S.closed.includes(t.z)){const op2=ZL.filter(z=>!S.closed.includes(z)).sort((a,b)=>hdist(a,t.z)-hdist(b,t.z)||hdist(a,'C')-hdist(b,'C'));const d=op2[0]||t.z;lg(t.n+' '+CLT[1]+' หนีไปที่'+ZA(d)+' (−2 HP)',[t.id]);t.z=d;hurt(t,2,null,'zone')}});
  if(S.warn&&S.warn.length){const cz=S.warn.filter(z=>!S.closed.includes(z));S.warn=[];if(cz.length){cz.forEach(z=>S.closed.push(z));lg(CLT[0]+' '+cz.map(ZA).join(', ')+' — พื้นที่นั้นถูกปิดแล้ว',[],1);evac()}}
- if(S.round>=3&&(S.round<8?S.round%2===1:true)){const open=ZL.filter(z=>!S.closed.includes(z));const k=Math.min(S.ms||1,open.length-2);
+ if(S.round>=2&&(S.round<6?S.round%2===0:true)){const open=ZL.filter(z=>!S.closed.includes(z));const k=Math.min(S.ms||1,open.length-2);
   if(k>0){const conn=set=>{if(!set.length)return true;const st=[set[0]],sn=new Set(st);while(st.length){const z=st.pop();set.forEach(y=>{if(!sn.has(y)&&adj(z,y)){sn.add(y);st.push(y)}})}return sn.size===set.length};
    let rem=open.slice(),cz=[];for(let n=0;n<k;n++){const cand=shuffle(rem.filter(z=>!(z==='C'&&S.round<6))).filter(z=>conn(rem.filter(y=>y!==z)));if(!cand.length)break;cz.push(cand[0]);rem=rem.filter(y=>y!==cand[0])}
    if(cz.length){S.warn=cz;lg('ประกาศจาก Gamemaker: '+cz.map(ZA).join(', ')+' จะถูกปิดเมื่อจบรอบหน้า ('+CLT[2]+') ใครยังอยู่ตรงนั้นจะเสีย 2 HP',[],1)}}}
@@ -945,7 +945,7 @@ function mapSVG(o){o=o||{};const ar=ARENAS[o.ar||'j'];let extra='';
 const sndBtn=()=>'<button class="sndb" data-a="guide">วิธีเล่น</button><button class="sndb" data-a="snd" aria-pressed="'+snd+'">เสียง: '+(snd?'เปิด':'ปิด')+'</button>';
 const knownDead=t=>{if(t.alive||!G)return false;const mt=G.T.find(x=>x.id===me);if(G.status==='over'||!mt||!mt.alive)return true;if((G.ann||[]).includes(t.id))return true;const d=(G.deaths||[]).find(x=>x.id===t.id);return !!(d&&d.w&&d.w.includes(me))};
 function hud(){const h=$('#hud');if(!G){h.innerHTML=sndBtn();return}
- if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>'+ARENAS[G.arena].n+'</span><span>รอบ <b>'+G.round+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="dnb n">🌙 กลางคืน</b>':'<b class="dnb d">☀️ กลางวัน</b>')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':'ประกาศผล')+' <b id="tm"></b></span><span>รอด <b>'+al+'/'+G.T.length+'</b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
+ if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>'+ARENAS[G.arena].n+'</span><span>วันที่ <b>'+DAY(G.round)+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="dnb n">🌙 กลางคืน</b>':'<b class="dnb d">☀️ กลางวัน</b>')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':'ประกาศผล')+' <b id="tm"></b></span><span>รอด <b>'+al+'/'+G.T.length+'</b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
  else h.innerHTML=(local?'<span>โหมดเล่นคนเดียว</span>':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
 
 const SLOGAN='ซ่อน สู้ หรือตาย';
@@ -1028,7 +1028,7 @@ function gameV(){
   (notes.length?'<div class="notes">'+notes.map(n=>'<div class="note">'+n+'</div>').join('')+'</div>':'')+'</div>';
 
  let Rr='<div class="card panel">';
- if(spec){const dd=mt&&G.deaths.find(d=>d.id===me);if(G.ph==='meet')Rr+='<p class="note">กำลังเผชิญหน้ากัน '+(G.enc||[]).length+' คู่</p>';Rr+='<h2 class="pn">'+(mt?'คุณตายในรอบที่ '+(dd?dd.r:'?'):'โหมดผู้ชม')+'</h2><p class="mute sm">ดูได้อย่างเดียว · เลือกติดตามบรรณาการเพื่อดูเกมจากมุมของเขา</p>'+
+ if(spec){const dd=mt&&G.deaths.find(d=>d.id===me);if(G.ph==='meet')Rr+='<p class="note">กำลังเผชิญหน้ากัน '+(G.enc||[]).length+' คู่</p>';Rr+='<h2 class="pn">'+(mt?'คุณตายใน'+(dd?'วันที่ '+DAY(dd.r)+' ตอน'+(isNight(dd.r)?'กลางคืน':'กลางวัน'):'สนาม'):'โหมดผู้ชม')+'</h2><p class="mute sm">ดูได้อย่างเดียว · เลือกติดตามบรรณาการเพื่อดูเกมจากมุมของเขา</p>'+
    '<div class="chips watchl"><button class="mini'+(pv?'':' on')+'" data-a="watch" data-v="">ดูทุกคน</button>'+T.filter(t=>t.alive).map(t=>'<button class="mini'+(pv&&pv.id===t.id?' on':'')+'" data-a="watch" data-v="'+t.id+'">'+esc(t.n)+'</button>').join('')+'</div>';
    if(pv){const ps=pv.s||{};const mini2=(l,v,m,c)=>'<div class="mb"><span>'+l+'</span><i><b style="width:'+clamp(v/m*100,0,100)+'%;background:'+c+'"></b></i><em>'+v+'</em></div>';
     Rr+='<div class="povc"><div class="who"><h3 class="pn">กำลังติดตาม '+esc(pv.n)+'</h3>'+(TR(pv)?tipC(TN[TR(pv)][1],'ความสามารถลับ: '+TN[TR(pv)][2]):'')+'<span class="mute sm">'+dname(pv)+'</span></div>'+
@@ -1040,7 +1040,7 @@ function gameV(){
   Rr=Rr.replace('card panel','card panel me-card');Rr+='<div class="who"><h2 class="pn">'+esc(mt.n)+'</h2>'+(tr?tipC(TN[tr][1],'ความสามารถลับ: '+TN[tr][2]):'')+'<span class="mute sm">'+dname(mt)+'</span></div>'+
    '<div class="minis">'+mini('HP',mt.hp,mt.mx,'var(--hp)')+mini(A.fd,mt.f,10,'var(--fd)')+mini('แรง',mt.e,10,'var(--en)')+'</div>'+
    bagV(mt,s)+'<div class="chips">'+stK.map(([x,d])=>tipC(x,d,'bad')).join('')+''+'</div>'+
-   '<p class="where">อยู่ที่ <b>'+zn(AR,mt.z)+'</b>'+(ally?' · พันธมิตร <b>'+esc(ally.n)+'</b>':'')+(grudge&&grudge.alive?' · คู่แค้น <b>'+esc(grudge.n)+'</b>':'')+'<br><span class="mute">'+(blind?'ตาพร่ามัว มองไม่เห็นใคร':zmates.length?'ที่นี่มีคนอื่นอีก <b>'+zmates.length+'</b> คน':'ไม่เห็นใครที่นี่')+'</span></p></div><div class="card panel dec">'+(G.duel?'':NG?'<div class="dn n">🌙 กลางคืน · รอบ '+G.round+'<small>มืดลง เจอคนยากขึ้น · ต้องเลือกนอนหรือเฝ้ายาม</small></div>':'<div class="dn d">☀️ กลางวัน · รอบ '+G.round+'<small>'+(isNight(G.round+1)?'คืนนี้จะมาถึงในรอบหน้า':'')+'</small></div>');
+   '<p class="where">อยู่ที่ <b>'+zn(AR,mt.z)+'</b>'+(ally?' · พันธมิตร <b>'+esc(ally.n)+'</b>':'')+(grudge&&grudge.alive?' · คู่แค้น <b>'+esc(grudge.n)+'</b>':'')+'<br><span class="mute">'+(blind?'ตาพร่ามัว มองไม่เห็นใคร':zmates.length?'ที่นี่มีคนอื่นอีก <b>'+zmates.length+'</b> คน':'ไม่เห็นใครที่นี่')+'</span></p></div><div class="card panel dec">'+(G.duel?'':NG?'<div class="dn n">🌙 วันที่ '+DAY(G.round)+' · กลางคืน'+'<small>มืดลง เจอคนยากขึ้น · ต้องเลือกนอนหรือเฝ้ายาม</small></div>':'<div class="dn d">☀️ วันที่ '+DAY(G.round)+' · กลางวัน'+'<small>'+(isNight(G.round+1)?'ตกเย็นแล้วจะเป็นกลางคืน':'')+'</small></div>');
   if(G.duel)Rr+=duelV(mt);
   else if(G.ph==='meet'){const ens=(G.enc||[]).filter(p=>p.a===me||p.b===me);
    if(!ens.length)Rr+='<div class="waiting"><h3>ไม่เจอใครในรอบนี้</h3><p class="sm mute">รอคนที่กำลังเผชิญหน้ากันอยู่…</p></div>';
@@ -1075,7 +1075,7 @@ function gameV(){
  Rr+='<div class="foot">'+(G.host===me?'<button class="ghost" data-a="pause">'+(G.pz?'เล่นต่อ':'หยุดชั่วคราว')+'</button><button class="ghost'+(endArm?' warn':'')+'" data-a="endgame">'+(endArm?'แตะอีกครั้งเพื่อจบเกม':'จบเกม')+'</button>':'')+'<span id="takeover" hidden><button data-a="takeover">รับเป็นโฮสต์แทน</button></span><button class="ghost" data-a="leave">ออกจากเกม</button></div></div>';
 
  const lg=(G.log||[]).filter(e=>(spec&&!pv)||e.p||e.w.includes(pv?pv.id:me));{const sg=histKey();if(sg!==histSig||G.round===1&&G.ph==='pick'){HIST={};histSig=sg}if((G.ph==='rev'||G.ph==='meet')&&lg.length)HIST[G.round]={n:isNight(G.round)&&!G.duel,d:!!G.duel,l:lg.map(e=>({t:youT(e.t),p:e.p?1:0,s:e.s||'',x:e.x?youT(e.x):''}))}}const hiN=pv?pv.n:null;const isMe=x=>x.includes('คุณ')||(hiN&&x.includes(hiN));const pub=lg.filter(e=>e.p),mine=lg.filter(e=>!e.p);
- const LOG='<div class="card"><h3>'+(G.ph==='rev'||G.ph==='meet'?'รอบที่ '+G.round+(isNight(G.round)?' · กลางคืน':' · กลางวัน'):'รอบที่แล้ว')+'</h3>'+
+ const LOG='<div class="card"><h3>'+(G.ph==='rev'||G.ph==='meet'?'วันที่ '+DAY(G.round)+(isNight(G.round)?' · กลางคืน':' · กลางวัน'):'ก่อนหน้านี้')+'</h3>'+
   (pub.length?'<ul class="log pubs">'+pub.map(e=>{const x=youT(e.t);return '<li'+(isMe(x)?' class="me"':'')+'>'+colN(esc(x))+'</li>'}).join('')+'</ul>':'')+
   (mine.length?'<ul class="log">'+mine.map(e=>'<li'+(isMe(youT(e.t))?' class="me"':'')+'>'+colN(esc(youT(e.t)))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
  const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.filter(t=>!knownDead(t)).length+'/'+T.length+' ยังไม่ประกาศว่าตาย</span></summary><div class="ros">'+T.slice().sort((a,b)=>knownDead(a)-knownDead(b)||a.d-b.d).map(t=>'<div class="tr'+(knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b> <span class="mute">'+dname(t)+'</span>'+
@@ -1085,11 +1085,11 @@ function gameV(){
  return '<div class="wrap wide"><div class="game g3"><div class="col">'+Rr+'</div><div class="col">'+L+'</div><div class="col side">'+SKY+LOG+ROS+'</div></div></div>'}
 
 function overV(){const T=G.T,w=T.find(t=>t.id===G.win);const rows=(w?[{id:w.id,r:'—'}]:[]).concat(G.deaths.slice().reverse());
- return '<div class="wrap"><div class="game"><div class="card"><p class="mute">'+ARENAS[G.arena].n+' · จบเกมใน '+G.round+' รอบ</p><div class="big">'+(w?esc(w.n)+' ชนะ!':'ไม่มีใครรอด')+'</div>'+
+ return '<div class="wrap"><div class="game"><div class="card"><p class="mute">'+ARENAS[G.arena].n+' · จบเกมในวันที่ '+DAY(G.round)+' ('+G.round+' รอบ)</p><div class="big">'+(w?esc(w.n)+' ชนะ!':'ไม่มีใครรอด')+'</div>'+
  (w?'<p>'+dname(w)+' · trait: <b>'+(TN[G.traits[w.id]]||['','ไม่ทราบ'])[1]+'</b> · ฆ่าไป '+w.k+' คน</p>':'')+
  '<div class="sec">'+(G.host===me?'<button class="pri" data-a="again">เล่นตาใหม่</button> ':'<span class="mute sm">รอโฮสต์เริ่มตาใหม่</span> ')+'<button data-a="leave">ออก</button></div>'+
  (()=>{if(histKey()!==histSig){HIST={};histSig=histKey()}HIST[G.round]=HIST[G.round]&&HIST[G.round].fin?HIST[G.round]:{n:0,d:0,fin:1,l:(G.log||[]).map(e=>({t:youT(e.t),p:e.p?1:0,s:e.s||'',x:e.x?youT(e.x):''}))};const ks=Object.keys(HIST).map(Number).sort((a,b)=>b-a);
-  return '<div class="sec"><h3>เหตุการณ์ย้อนหลัง</h3>'+ks.map((r,i)=>{const h=HIST[r];return '<details class="hist"'+(i===0?' open':'')+'><summary>รอบที่ '+r+(h.d?' · ดวล':h.n?' · 🌙 กลางคืน':' · ☀️ กลางวัน')+(r===G.round?' · จบเกม':'')+'</summary><ul class="log">'+h.l.map(e=>'<li class="'+(e.p?'pub':'')+(e.t.includes('คุณ')?' me':'')+'">'+colN(esc(e.t))+(e.s?' <span class="sc" tabindex="0">'+esc(e.s)+'<span class="tip">'+esc(e.x)+'</span></span>':'')+'</li>').join('')+'</ul></details>'}).join('')+(ks.length<G.round?'<p class="mute sm">บางรอบไม่มีบันทึก (เช่น ตอนที่ยังไม่ได้เปิดหน้าเกม)</p>':'')+'</div></div>'})()+
+  return '<div class="sec"><h3>เหตุการณ์ย้อนหลัง</h3>'+ks.map((r,i)=>{const h=HIST[r];return '<details class="hist"'+(i===0?' open':'')+'><summary>วันที่ '+DAY(r)+(h.d?' · ดวล':h.n?' · 🌙 กลางคืน':' · ☀️ กลางวัน')+(r===G.round?' · จบเกม':'')+'</summary><ul class="log">'+h.l.map(e=>'<li class="'+(e.p?'pub':'')+(e.t.includes('คุณ')?' me':'')+'">'+colN(esc(e.t))+(e.s?' <span class="sc" tabindex="0">'+esc(e.s)+'<span class="tip">'+esc(e.x)+'</span></span>':'')+'</li>').join('')+'</ul></details>'}).join('')+(ks.length<G.round?'<p class="mute sm">บางรอบไม่มีบันทึก (เช่น ตอนที่ยังไม่ได้เปิดหน้าเกม)</p>':'')+'</div></div>'})()+
  '<div class="card"><h3>อันดับ และ trait ที่ซ่อนไว้</h3><ul class="log" style="max-height:none">'+rows.map((d,i)=>{const t=T.find(x=>x.id===d.id);const k=d.by&&T.find(x=>x.id===d.by);
   return '<li'+(t.id===me?' style="font-weight:700"':'')+'>#'+(i+1)+' '+esc(t.n)+(t.fake?' (Capitol)':t.bot?' (บอท)':'')+' — '+((TN[G.traits[t.id]]||['','?'])[1])+' · ฆ่า '+t.k+(d.r!=='—'?' · ตายรอบ '+d.r+(k?' โดย '+esc(k.n):d.how==='worm'?' โดยหนอนทราย':''):'')+'</li>'}).join('')+'</ul></div></div></div>'}
 
