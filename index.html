@@ -219,7 +219,7 @@ span.bad{color:var(--acc);font-size:13px}
 <table><tr><th>ค่า</th><th>ความหมาย</th></tr>
 <tr><td><b>HP</b></td><td>เต็ม 10 (ยักษ์ 11) เหลือ 0 = ตาย</td></tr>
 <tr><td><b>อาหาร/น้ำ</b></td><td>ลดลงทุกรอบ ถ้าเหลือ 0 จะเสีย 2 HP ต่อรอบ ถ้ามี <i>เสบียง</i> จะกินเองตอนเหลือ ≤3</td></tr>
-<tr><td><b>แรง</b></td><td>ฟื้นเองทุกรอบ ใช้ไปกับการเดินทางลำบากและการต่อสู้ ทุก 3 แรงช่วยตอนสู้ +1</td></tr></table>
+<tr><td><b>แรง</b></td><td>ฟื้นเองทุกรอบ ฟื้น +2 ต่อรอบ (นอนหลับ +2 เพิ่ม) ใช้ไปกับการย้ายช่อง (2 / ทางลำบาก 4) การหนี และการต่อสู้ ทุก 3 แรงช่วยตอนสู้ +1</td></tr></table>
 
 <h3>หนึ่งรอบมีอะไรบ้าง</h3>
 <ul><li><b>วางแผน</b> เลือกให้ครบ แล้วกดยืนยัน (กดที่ข้อด้านบนเพื่อย้อนกลับไปแก้ได้)</li>
@@ -243,7 +243,7 @@ span.bad{color:var(--acc);font-size:13px}
 
 <h3>4. เดินไป</h3>
 <ul><li>ไปได้เฉพาะช่องที่ติดกัน หรืออยู่ที่เดิม</li>
-<li>ภูมิประเทศยากเสียแรง 2 ส่วนการข้ามน้ำถ้าไม่มี <i>เชือก</i> มีโอกาสโดนน้ำพัด (−1 HP)</li>
+<li>การย้ายช่องใช้แรง 2 ทางลำบาก (ภูเขา หิมะลึก ฯลฯ) ใช้แรง 4 อยู่ที่เดิมไม่เสียแรง แรงไม่พอจะเดินไม่ได้ ส่วนการข้ามน้ำถ้าไม่มี <i>เชือก</i> มีโอกาสโดนน้ำพัด (−1 HP)</li>
 <li>มองเห็นแผนที่แค่ช่องรอบตัว (หน่วยสอดแนมเห็นไกลกว่า) ช่องที่เคยไปจะจำได้</li><li>รู้แค่ว่าในช่องเดียวกับคุณมีคนอื่นกี่คน แต่ไม่รู้ว่าเป็นใคร จนกว่าจะเดินมาเจอกัน</li>
 <li>รอบแรก: อยู่ที่เดิมเพื่อแย่งของกลางสนาม หรือวิ่งหนีออกไป</li></ul>
 
@@ -485,7 +485,7 @@ const TER={j:{h:['K','S'],w:['R'],b:['K','R'],bn:'หน้าผาสูงก
  c:{h:['F','M'],w:['R'],b:['V','K'],bn:'ร่องน้ำลึกกั้น'},y:{h:['K','V'],w:[],b:['M','S'],bn:'ตึกถล่มขวางทาง'},v:{h:['F','K'],w:['S'],b:['R','F'],bn:'ธารลาวากั้น'},g:{h:['F','S'],w:['R'],b:['K','R'],bn:'กำแพงหนามกั้น'}};
 const terr=S=>TER[S&&S.arena]||{h:[],w:[],b:null};
 const blocked=(S,a,b)=>{const t=terr(S);return !!(t.b&&((t.b[0]===a&&t.b[1]===b)||(t.b[0]===b&&t.b[1]===a)))};
-const mcost=(S,z)=>terr(S).h.includes(zb(z))?2:1;
+const mcost=(S,z)=>terr(S).h.includes(zb(z))?4:2;
 const canGo=(S,a,b)=>b!==a&&adj(a,b)&&!S.closed.includes(b)&&!cutHas(S.mod&&S.mod.cut,a,b)&&!blocked(S,a,b);
 
 // P (picks) is provided by the page
@@ -544,7 +544,7 @@ function botPick(S,t){
  const ev=EV[t.ev];let best=0,bv=-1e9;ev.o.forEach((o,i)=>{const v=o[1].reduce((s,x)=>s+x[0]*score(x[1],t),0)+Math.random()*3;if(v>bv){bv=v;best=i}});
  const ag=t.ag==null?.3:t.ag;let st;
  st=t.hp<=4?(Math.random()<.7?'hide':'walk'):(Math.random()<(1-ag)*.5?'hide':'walk');
- useMap(S);const open=ZL.filter(z=>canGo(S,t.z,z));let mv=t.z;
+ useMap(S);const open=ZL.filter(z=>canGo(S,t.z,z)&&(z===t.z||t.e>=mcost(S,z)+(t.e<=4?1:0)));let mv=t.z;
  const danger=z=>(S.warn||[]).includes(z)||(S.fog&&S.fog.z===z)||(S.arena==='c'&&S.round>=4&&RING[(S.round-4)%6]===zb(z));
  if(danger(t.z)&&open.length){const inw=open.slice().sort((a,b)=>hdist(a,'C')-hdist(b,'C'));mv=inw[0]}
  else if(S.feast&&S.round===S.feast-1&&Math.random()<.6&&open.includes('C'))mv='C';
@@ -1042,7 +1042,7 @@ function gameV(){
      ev.o.map((o,i)=>'<button class="opt'+(sel.act===i?' on':'')+'" data-a="act" data-v="'+i+'">'+o[0]+(scout?' <span class="tag '+(o[1].some(x=>score(x[1],null)<0)?'risk">เสี่ยง':'safe">ปลอดภัย')+'</span>':'')+'</button>').join('');
    else if(cur==='st'){const opts=['walk','hide'].concat(ally&&ally.alive&&ally.z===mt.z?['stab']:[]);
      Rr+='<h3>ระวังตัวแค่ไหน</h3><div class="stg'+(opts.length>2?' three':' two')+'">'+opts.map(k=>'<button class="stn'+(sel.st===k?' on':'')+(k==='stab'?' stab':'')+'" data-a="st" data-v="'+k+'">'+SB(k,STN[k][1])+'</button>').join('')+'</div><p class="hint">'+(sel.st?STH[sel.st]:'แตะเพื่อเลือก')+'</p>'}
-   else if(cur==='mv')Rr+='<h3>'+(r1?'จะวิ่งหนีไปทางไหน':'จะไปไหนต่อ')+'</h3><div class="chips">'+canMv.map(z=>'<button class="mvb stn'+(sel.mv===z?' on':'')+'" data-a="mv" data-v="'+z+'">'+(z===mt.z?'อยู่ที่เดิม':zn(AR,z)+(mcost(G,z)>1?' · แรง 2':'')+(terr(G).w.includes(zb(z))?' · ข้ามน้ำ':''))+'</button>').join('')+'</div><p class="hint">แตะบนแผนที่ก็ได้ · ทางลำบากเสียแรง 2 · ข้ามน้ำไม่มีเชือกอาจถูกน้ำพัด'+(terr(G).b?' · '+terr(G).bn+'ระหว่าง'+zn(AR,terr(G).b[0])+'กับ'+zn(AR,terr(G).b[1]):'')+'</p>';
+   else if(cur==='mv')Rr+='<h3>'+(r1?'จะวิ่งหนีไปทางไหน':'จะไปไหนต่อ')+'</h3><div class="chips">'+canMv.map(z=>'<button class="mvb stn'+(sel.mv===z?' on':'')+'" data-a="mv" data-v="'+z+'" '+(z!==mt.z&&mt.e<mcost(G,z)?'disabled title="แรงไม่พอ"':'')+'>'+(z===mt.z?'อยู่ที่เดิม':zn(AR,z)+' · แรง '+mcost(G,z)+(terr(G).w.includes(zb(z))?' · ข้ามน้ำ':''))+'</button>').join('')+'</div><p class="hint">แตะบนแผนที่ก็ได้ · เดินปกติใช้แรง 2 · ทางลำบากใช้แรง 4 · ข้ามน้ำไม่มีเชือกอาจถูกน้ำพัด'+(terr(G).b?' · '+terr(G).bn+'ระหว่าง'+zn(AR,terr(G).b[0])+'กับ'+zn(AR,terr(G).b[1]):'')+'</p>';
    else if(cur==='nt')Rr+='<h3>คืนนี้จะทำอะไร</h3><div class="stg two">'+['sleep','watch'].map(k=>'<button class="stn'+(sel.nt===k?' on':'')+'" data-a="nt" data-v="'+k+'">'+SB(k,k==='sleep'?'นอนหลับ':'เฝ้ายาม')+'</button>').join('')+'</div><p class="hint">'+(sel.nt?STH[sel.nt]:'แตะเพื่อเลือก')+'</p>';
    else Rr+='<p class="ready">พร้อมแล้ว ตรวจดูด้านบน แล้วกดยืนยัน</p>';
    const done=steps.every(x=>val[x[0]]);
