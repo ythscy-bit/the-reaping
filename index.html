@@ -49,6 +49,7 @@ main,header{position:relative;z-index:1}
 .bag{display:flex;flex-direction:column;gap:6px;margin:4px 0}.bagh{font-size:13px;color:var(--mute);margin-top:2px}
 .bi{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bi.dr>.chip{opacity:.45;text-decoration:line-through}.bi.us>.chip{border-color:var(--gold)}
 .mini{font:inherit;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}.mini.on{border-color:var(--gold);color:var(--gold)}.mini:disabled{opacity:.4;cursor:not-allowed}
+.log li.me{background:rgba(255,210,63,.11);box-shadow:inset 3px 0 0 #ffd23f;border-radius:6px;padding-left:10px;padding-right:6px}
 </style>
 <script>
 // ===== ใส่ค่า config ของ Firebase ตรงนี้ (คัดลอกจาก Firebase Console > Project settings > Your apps) =====
@@ -273,7 +274,7 @@ span.bad{color:var(--acc);font-size:13px}
 <p class="sm">ได้แผลครบ 3 จุดเมื่อไหร่ หมดสติ 1 รอบ · นอนหลับช่วยให้แผลหายเร็วขึ้น</p>
 
 <h3>สนามและภัยต่าง ๆ</h3>
-<ul><li><b>ปิดพื้นที่:</b> ตั้งแต่รอบ 3 Gamemaker จะประกาศล่วงหน้า 1 รอบว่าโซนไหนจะถูกปิด (ช่วงแรกทุก 2 รอบ หลังรอบ 8 ทุกรอบ) (มีเครื่องหมายบนแผนที่) ใครยังอยู่ตอนปิดจะถูกไล่ออกมาและเสีย 2 HP</li>
+<ul><li><b>ปิดพื้นที่:</b> ตั้งแต่รอบ 3 Gamemaker จะประกาศล่วงหน้า 1 รอบว่าโซนไหนจะถูกปิด (ช่วงแรกทุก 2 รอบ หลังรอบ 8 ทุกรอบ) (มีเครื่องหมายบนแผนที่) ใครยังอยู่ตอนปิดจะถูกไล่ออกมาและเสีย 2 HP (คนที่อยู่โซนอื่นไม่โดน)</li>
 <li><b>ตัวกลายพันธุ์ และกลลวงของ Gamemaker</b> เริ่มตั้งแต่กลางเกม และจะหนักขึ้นถ้าไม่มีใครตายหลายรอบ</li>
 <li><b>งานเลี้ยง</b> ประกาศในรอบ 4 จัดกลางสนามในรอบ 5 มีของดีแต่คนจะมาเยอะ</li>
 <li><b>เสียงปืนใหญ่</b> ดังทันทีเมื่อมีคนตาย 1 นัดต่อ 1 คน ชื่อและหน้าจะขึ้นบนท้องฟ้าตอนกลางคืน (ยกเว้นคุณเห็นกับตา)</li></ul>
@@ -775,7 +776,7 @@ function resolve(S,stage){
   else{if(S.sw==null)S.sw=R(6);const dv=DIRS[S.sw],vx=Math.sqrt(3)*(dv[0]+dv[1]/2),vy=1.5*dv[1];const pr=z=>{const[q,r]=AX[z];return Math.sqrt(3)*(q+r/2)*vx+1.5*r*vy};cz=op.sort((a,b)=>pr(b)-pr(a)||hdist(b,'C')-hdist(a,'C')).slice(0,k)}
   S.warn=cz;lg('ประกาศจาก Gamemaker: '+cz.map(ZA).join(', ')+' จะถูกปิดเมื่อจบรอบหน้า ('+CLT[2]+') ใครยังอยู่ตรงนั้นจะเสีย 2 HP',[],1)}}
  if(S.round===4&&!S.feast){S.feast=5;lg('ประกาศ: รอบหน้ามีงานเลี้ยงที่'+ZA('C')+' ใครอยู่ที่นั่นจะได้ลุ้นของดี',[],1)}
- if(RL.every(z=>S.closed.includes(z))&&A().length>1){lg('ระยะสุดท้าย: สนามบีบเข้ามา ทุกคนเสีย 2 HP และซ่อนตัวยากขึ้น',[],1);A().forEach(t=>hurt(t,2,null,'final'))}
+ if(RL.every(z=>S.closed.includes(z))&&A().length>1&&!S.finA){S.finA=1;lg('ระยะสุดท้าย: เหลือแค่ใจกลางสนาม ทุกคนถูกต้อนมาอยู่ด้วยกัน ซ่อนตัวยากขึ้น',[],1)}
 
  S.quiet=deathsThis?0:(S.quiet||0)+1;S.cannon=deathsThis-(B?(S.dth||0):0);
  if(S.cannon)L.splice(0,0,{t:'ปืนใหญ่ดัง '+S.cannon+' นัด',w:[],p:1});
@@ -1047,8 +1048,8 @@ function gameV(){
 
  const lg=(G.log||[]).filter(e=>spec||e.p||e.w.includes(me));const pub=lg.filter(e=>e.p),mine=lg.filter(e=>!e.p);
  const LOG='<div class="card"><h3>'+(G.ph==='rev'||G.ph==='meet'?'รอบที่ '+G.round:'รอบที่แล้ว')+'</h3>'+
-  (pub.length?'<ul class="log pubs">'+pub.map(e=>'<li>'+colN(esc(youT(e.t)))+'</li>').join('')+'</ul>':'')+
-  (mine.length?'<ul class="log">'+mine.map(e=>'<li>'+colN(esc(youT(e.t)))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
+  (pub.length?'<ul class="log pubs">'+pub.map(e=>{const x=youT(e.t);return '<li'+(x.includes('คุณ')?' class="me"':'')+'>'+colN(esc(x))+'</li>'}).join('')+'</ul>':'')+
+  (mine.length?'<ul class="log">'+mine.map(e=>'<li'+(youT(e.t).includes('คุณ')?' class="me"':'')+'>'+colN(esc(youT(e.t)))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</li>').join('')+'</ul>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
  const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.filter(t=>!knownDead(t)).length+'/'+T.length+' ยังไม่ประกาศว่าตาย</span></summary><div class="ros">'+T.slice().sort((a,b)=>knownDead(a)-knownDead(b)||a.d-b.d).map(t=>'<div class="tr'+(knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b> <span class="mute">'+dname(t)+'</span>'+
    (spec&&t.alive?'<br><span class="mute">'+zn(AR,t.z)+' · HP '+t.hp+'</span>':'')+'</div>').join('')+'</div></details>';
  const sk=G.sky&&G.sky.r===G.round&&G.ph==='rev'?G.sky:null;
