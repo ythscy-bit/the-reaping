@@ -269,6 +269,8 @@ span.bad{color:var(--acc);font-size:13px}
 .me-card .where{padding-top:8px;border-top:1px solid var(--line)}
 .dec h3{font-size:19px}
 .enc{text-align:center;padding:6px 0 10px}.enc h3{font-size:24px;color:#ffd9de;margin:4px 0}.enc .stg{margin-top:12px}
+body.nodesc .stn small,body.nodesc .mvb small,body.nodesc .hint,body.nodesc .stg small{display:none}
+.rosd{display:grid;gap:10px}.dgrp h4{margin:0 0 4px;font-size:13px;color:var(--gold);letter-spacing:.03em}.alivec{font-size:16px}
 .tr.dead{opacity:.35;text-decoration:line-through;filter:grayscale(1)}
 .tr.me{border-color:var(--gold);border-width:2px}
 .traits{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
@@ -1420,7 +1422,8 @@ function mapSVG(o){o=o||{};const ar=ARENAS[o.ar||'j'];let extra='';
    (st==='unk'&&!cl?'<text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="16" fill="#4a5054">?</text></g>':'')+(st==='unk'&&!cl?'':(!cl&&LMK[o.ar||'j']?'<g transform="translate('+x+','+(y-30)+')" fill="#fff" opacity=".6" aria-hidden="true">'+GLY[LMK[o.ar||'j'][zb(z)]]+'</g>':'')+'<text x="'+x+'" y="'+(y-8)+'" text-anchor="middle" font-size="'+(nm.length>12?10.5:nm.length>9?12:14)+'" font-weight="700" fill="#fff" '+TS+'>'+nm+'</text>'+
    (cl?'<text x="'+x+'" y="'+(y+14)+'" text-anchor="middle" font-size="13" fill="#ff8a8a" '+TS+'>ปิดแล้ว</text>':dots+(st==='full'?q:''))+meDot+mk+'</g>')}).join('')+extra+'</svg>'}
 
-const sndBtn=()=>'<button class="sndb" data-a="guide">วิธีเล่น</button><button class="sndb" data-a="snd" aria-pressed="'+snd+'">เสียง: '+(snd?'เปิด':'ปิด')+'</button>';
+let nodesc=false;try{nodesc=localStorage.getItem('arena.nd')==='1'}catch(e){}
+const sndBtn=()=>'<button class="sndb" data-a="guide">วิธีเล่น</button><button class="sndb" data-a="ndesc" aria-pressed="'+!nodesc+'">คำอธิบาย: '+(nodesc?'ปิด':'เปิด')+'</button><button class="sndb" data-a="snd" aria-pressed="'+snd+'">เสียง: '+(snd?'เปิด':'ปิด')+'</button>';
 const knownDead=t=>{if(t.alive||!G)return false;const mt=G.T.find(x=>x.id===me);if(G.status==='over'||!mt||!mt.alive)return true;if((G.ann||[]).includes(t.id))return true;const d=(G.deaths||[]).find(x=>x.id===t.id);return !!(d&&d.w&&d.w.includes(me))};
 function hud(){const h=$('#hud');if(!G){h.innerHTML=sndBtn();return}
  if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>สนามประลองครั้งที่ '+(G.gno||74)+'</span><span>วันที่ <b>'+DAY(G.round)+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="dnb n">🌙 กลางคืน</b>':'<b class="dnb d">☀️ กลางวัน</b>')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':G.ph==='fight'?'⚔ ต่อสู้':'ประกาศผล')+' <b id="tm"></b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
@@ -1554,7 +1557,7 @@ function gameV(){
    const all=kn.concat(notes);return all.length?'<div class="card knowc"><h3>🗺️ สิ่งที่คุณรู้ตอนนี้</h3><ul class="kn">'+all.map(n=>'<li>'+n+'</li>').join('')+'</ul></div>':''})();
 
  let Rr='<div class="card panel">';
- if(spec){const dd=mt&&G.deaths.find(d=>d.id===me);if(G.ph==='meet')Rr+='<p class="note">กำลังเผชิญหน้ากัน '+(G.enc||[]).length+' คู่</p>';if(G.ph==='fight')Rr+='<p class="note">⚔ กำลังต่อสู้กัน '+(G.brs||[]).filter(r=>!r.done).length+' คู่</p>';Rr+='<h2 class="pn">'+(mt?'คุณตายใน'+(dd?'วันที่ '+DAY(dd.r)+' ตอน'+(isNight(dd.r)?'กลางคืน':'กลางวัน'):'สนาม'):'โหมดผู้ชม')+'</h2><p class="mute sm">ดูได้อย่างเดียว · เลือกติดตามบรรณาการเพื่อดูเกมจากมุมของเขา</p>'+
+ if(spec){const dd=mt&&G.deaths.find(d=>d.id===me);Rr+='<p class="note alivec">เหลือรอดอยู่ <b>'+T.filter(t=>t.alive&&!t.fake).length+'</b> จาก '+T.filter(t=>!t.fake).length+' คน</p>';if(G.ph==='meet')Rr+='<p class="note">กำลังเผชิญหน้ากัน '+(G.enc||[]).length+' คู่</p>';if(G.ph==='fight')Rr+='<p class="note">⚔ กำลังต่อสู้กัน '+(G.brs||[]).filter(r=>!r.done).length+' คู่</p>';Rr+='<h2 class="pn">'+(mt?'คุณตายใน'+(dd?'วันที่ '+DAY(dd.r)+' ตอน'+(isNight(dd.r)?'กลางคืน':'กลางวัน'):'สนาม'):'โหมดผู้ชม')+'</h2><p class="mute sm">ดูได้อย่างเดียว · เลือกติดตามบรรณาการเพื่อดูเกมจากมุมของเขา</p>'+
    '<div class="chips watchl"><button class="mini'+(pv?'':' on')+'" data-a="watch" data-v="">ดูทุกคน</button>'+T.filter(t=>t.alive).map(t=>'<button class="mini'+(pv&&pv.id===t.id?' on':'')+'" data-a="watch" data-v="'+t.id+'">'+esc(t.n)+'</button>').join('')+'</div>';
    if(pv){const ps=pv.s||{};const mini2=(l,v,m,c)=>'<div class="mb"><span>'+l+'</span><i><b style="width:'+clamp(v/m*100,0,100)+'%;background:'+c+'"></b></i><em>'+v+'</em></div>';
     Rr+='<div class="povc"><div class="who"><h3 class="pn">กำลังติดตาม '+esc(pv.n)+'</h3>'+(TR(pv)?tipC(TN[TR(pv)][1],'พรสวรรค์: '+TN[TR(pv)][2]):'')+'<span class="mute sm">'+dname(pv)+'</span></div>'+
@@ -1655,8 +1658,9 @@ function gameV(){
   (lg.length?'<ol class="log tl">'+(()=>{const li=(e,n)=>{const x=youT(e.t);return '<li class="'+(e.p?'pub':'')+'"><span class="ln">'+n+'</span><span class="lt">'+colN(esc(x))+(e.s?' <span class="sc" tabindex="0" title="ดูคะแนน">'+esc(e.s)+'<span class="tip">'+esc(youT(e.x))+'</span></span>':'')+'</span></li>'};
     const pin=[],grp=[];let n=0;lg.forEach(e=>{n++;const g=e.g||'a';if(g==='c'){pin.push(li(e,n));return}const last=grp[grp.length-1];if(last&&last.g===g)last.l.push(li(e,n));else grp.push({g,l:[li(e,n)]})});
     return pin.join('')+grp.reverse().map(x=>(LGN[x.g]?'<li class="lgh">'+LGN[x.g]+'</li>':'')+x.l.reverse().join('')).join('')})()+'</ol>':'')+(lg.length?'':'<p class="mute sm">ยังไม่มีเหตุการณ์</p>')+'</div>';
- const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.length+' คนเริ่มเกม</span></summary><div class="ros">'+T.slice().sort((a,b)=>(spec?knownDead(a)-knownDead(b):0)||a.d-b.d).map(t=>'<div class="tr'+(spec&&knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b> <span class="mute">'+dname(t)+'</span>'+
-   (spec&&t.alive?'<br><span class="mute">'+zn(AR,t.z)+' · ชีวิต '+t.hp+'</span>':'')+'</div>').join('')+'</div></details>';
+ const trC=t=>'<div class="tr'+(spec&&knownDead(t)?' dead':'')+(t.id===me?' me':'')+'"><b>'+esc(t.n)+'</b>'+(spec&&t.alive?'<br><span class="mute">'+zn(AR,t.z)+' · ชีวิต '+t.hp+'</span>':'')+'</div>';
+ const dts=[...new Set(T.map(t=>t.d))].sort((a,b)=>(a||99)-(b||99));
+ const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.filter(t=>!t.fake).length+' คนเริ่มเกม · แบ่งตามเขต</span></summary><div class="rosd">'+dts.map(d=>{const g=T.filter(t=>t.d===d);return '<div class="dgrp"><h4>'+(d?'เขต '+d:'Capitol')+'</h4><div class="ros">'+g.map(trC).join('')+'</div></div>'}).join('')+'</div></details>';
  const sk=G.sky&&G.sky.r===G.round&&G.ph==='rev'?G.sky:null;
  const SKY=sk?'<div class="card sky"><h3>ใบหน้าบนท้องฟ้า</h3>'+(sk.ids.length?'<div class="faces">'+sk.ids.map(id=>{const t=T.find(x=>x.id===id);return '<div class="face"><b>'+esc(t.n)+'</b><span>'+dname(t)+'</span></div>'}).join('')+'</div>':'<p class="mute">วันนี้ไม่มีใครจากไป</p>')+'</div>':'';
  return '<div class="wrap wide"><div class="game g3"><div class="col">'+Rr+'</div><div class="col">'+L+'</div><div class="col side">'+SKY+LOG+ROS+'</div></div></div>'}
@@ -1672,7 +1676,7 @@ function overV(){const T=G.T,w=T.find(t=>t.id===G.win);const rows=(w?[{id:w.id,r
   return '<li'+(t.id===me?' style="font-weight:700"':'')+'>#'+(i+1)+' '+esc(t.n)+(t.fake?' (Capitol)':t.bot?' (บอท)':'')+' — '+((TN[G.traits[t.id]]||['','?'])[1])+' · ฆ่า '+t.k+(d.r!=='—'?' · ตายรอบ '+d.r+(k?' โดย '+esc(k.n):d.how==='worm'?' โดยหนอนทราย':''):'')+'</li>'}).join('')+'</ul></div></div></div>'}
 
 let animKey='',endArm=false;
-function render(){if(G&&G.ms)useMap(G);else useMap({ms:1});hud();const a=$('#app');const k=G?(G.status+G.round+G.ph):'home';const fresh=k!==animKey;animKey=k;a.classList.toggle('anim',fresh);document.body.classList.toggle('isnight',!!(G&&G.status==='play'&&isNight(G.round)&&!G.duel));document.body.classList.toggle('inplay',!!(G&&G.status==='play'));document.body.classList.toggle('isday',!!(G&&G.status==='play'&&!isNight(G.round)&&!G.duel));
+function render(){if(G&&G.ms)useMap(G);else useMap({ms:1});hud();const a=$('#app');const k=G?(G.status+G.round+G.ph):'home';const fresh=k!==animKey;animKey=k;a.classList.toggle('anim',fresh);document.body.classList.toggle('isnight',!!(G&&G.status==='play'&&isNight(G.round)&&!G.duel));document.body.classList.toggle('nodesc',nodesc);document.body.classList.toggle('inplay',!!(G&&G.status==='play'));document.body.classList.toggle('isday',!!(G&&G.status==='play'&&!isNight(G.round)&&!G.duel));
  if(fresh&&G)playFor(G);
  
  const qa=document.querySelectorAll?[...document.querySelectorAll('.col,.log,.panel,.notes,.knowc')]:[];const sv=qa.map(e=>e.scrollTop);const wy=typeof window.scrollY==='number'?window.scrollY:0;
@@ -1705,6 +1709,7 @@ const H={
  send:()=>{if(G.duel){if(!sel.dc)return;editing=false;sel.fromSent=G.round;savePick({r:G.round,dc:sel.dc,ok:1});return}const NG=isNight(G.round);if(sel.act==null||!sel.st||!sel.tk||(sel.tk==='use'&&!(sel.bag&&sel.bag.use))||(NG&&!sel.nt))return;editing=false;sel.fromSent=G.round;savePick({r:G.round,act:sel.act,st:sel.st,tk:sel.tk,perk:sel.perk||null,mv:sel.mv,nt:NG?sel.nt:null,bag:sel.bag||null,ok:1})},
  ec:v=>{const[o,k]=String(v).split('|');sel.ecs=sel.ecs||{};sel.ecs[o]=k;render()},msend:()=>{if(!G||G.ph!=='meet')return;const e=sel.ecs||{};const ks=Object.keys(e);if(!ks.length)return;sel.medit=false;savePick({mr:G.round,ecs:e,ec:e[ks[0]],mok:1})},medit:()=>{sel.medit=true;savePick({mok:0})},
  nt:v=>{if(v==='trav'&&(sel.st==='hide'||sel.st==='amb')){sel.st=null;toast('เลือกระวังตัวใหม่อีกครั้ง (ซ่อน/ซุ่มเดินทางไม่ได้)')}sel.nt=v;sel.step=v==='trav'?'mv':'nt';if(v==='sleep'||v==='watch'){const m=G&&G.T.find(t=>t.id===me);if(m)sel.mv=m.z}render()},dc:v=>{sel.dc=v;render()},
+ ndesc:()=>{nodesc=!nodesc;try{localStorage.setItem('arena.nd',nodesc?'1':'0')}catch(e){}hud();render()},
  snd:()=>{snd=!snd;try{localStorage.setItem('arena.snd',snd?'1':'0')}catch(e){}au();if(snd)sfx.tick();hud()},
  edit:()=>{editing=true;savePick({ok:0})},
  skip:()=>{if(!G||G.ph!=='rev'||G.host!==me)return;const S=clone(G);nextRound(S);saveG(S)},
