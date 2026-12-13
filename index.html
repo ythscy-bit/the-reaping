@@ -67,6 +67,7 @@ body.isnight #embers i:nth-child(n){background:#dcff8a;box-shadow:0 0 8px 3px rg
 .betr{border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:6px 0}
 .face .lw{display:block;font-size:12px;color:#d8cfb8;margin-top:3px}
 #lw{width:100%;margin:6px 0}
+.card.sky.skyban{margin:0 0 14px;text-align:left;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(#0a0f24,#101425);border-color:#2a3460;box-shadow:0 0 40px rgba(120,150,255,.15)}.card.sky.skyban h3{font-size:22px;color:#cfd8ff;text-shadow:0 0 14px rgba(150,180,255,.6)}.card.sky.skyban h3{margin:0;white-space:nowrap}.card.sky.skyban .faces{display:flex;flex-wrap:wrap;gap:10px;flex:1}.card.sky.skyban .face{min-width:120px}.card.sky.skyban>p{margin:0}.card.sky.skyban .face{display:grid;gap:2px;padding:8px 14px;border-radius:10px;background:rgba(150,180,255,.08);border:1px solid #2a3460;text-align:center}.card.sky.skyban .face span{font-size:12px;color:#aab}
 #lbg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;transition:opacity 1s}
 body.inplay #lbg{opacity:0}
 #lbg .dome,#lbg .forest{}
@@ -91,9 +92,10 @@ main,header{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .wrap.wide{max-width:1560px}
+@media(max-width:1099px){.game.g3>.col:first-child{display:contents}.game.g3 .me-card{order:1}.game.g3 .mainc{order:2}.game.g3 .mapc,.game.g3 .knowc{order:3}.game.g3 .side{order:4}.game.g3>.col.mainc{position:static;max-height:none}}
 @media(min-width:1100px){.game.g3{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,.9fr);align-items:start}
  .game.g3>.col{max-height:calc(100vh - 96px);overflow:auto;position:sticky;top:72px;scrollbar-width:thin}
- .game.g3 .mapc svg{max-height:calc(100vh - 170px);width:100%}}
+ .game.g3 .mapc svg{max-height:52vh;width:100%}}
 @media(min-width:861px) and (max-width:1099px){.game.g3 .side{grid-column:1/-1}}
 .nextb{display:block;width:100%;margin-top:12px;padding:10px;border-radius:10px;border:1px solid var(--line,#3a3a3a);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
 .nextb:hover{background:rgba(255,255,255,.12)}
@@ -1474,7 +1476,7 @@ let nodesc=false;try{nodesc=localStorage.getItem('arena.nd')==='1'}catch(e){}
 const sndBtn=()=>'<button class="sndb" data-a="guide">วิธีเล่น</button><button class="sndb" data-a="ndesc" aria-pressed="'+!nodesc+'">คำอธิบาย: '+(nodesc?'ปิด':'เปิด')+'</button><button class="sndb" data-a="snd" aria-pressed="'+snd+'">เสียง: '+(snd?'เปิด':'ปิด')+'</button>';
 const knownDead=t=>{if(t.alive||!G)return false;const mt=G.T.find(x=>x.id===me);if(G.status==='over'||!mt||!mt.alive)return true;if((G.ann||[]).includes(t.id))return true;const d=(G.deaths||[]).find(x=>x.id===t.id);return !!(d&&d.w&&d.w.includes(me))};
 function hud(){const h=$('#hud');if(!G){h.innerHTML=sndBtn();return}
- if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>สนามประลองครั้งที่ '+(G.gno||74)+'</span><span>วันที่ <b>'+DAY(G.round)+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="dnb n">🌙 กลางคืน</b>':'<b class="dnb d">☀️ กลางวัน</b>')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':G.ph==='fight'?'⚔ ต่อสู้':'ประกาศผล')+' <b id="tm"></b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
+ if(G.status==='play'){const al=G.T.filter(t=>!knownDead(t)).length;h.innerHTML='<span>สนามประลองครั้งที่ '+(G.gno||74)+' · <b>'+ARENAS[G.arena].n+'</b></span><span>วันที่ <b>'+DAY(G.round)+'</b> · '+(G.duel?'<b>ดวลรอบสุดท้าย</b>':isNight(G.round)?'<b class="dnb n">🌙 กลางคืน</b>':'<b class="dnb d">☀️ กลางวัน</b>')+'</span><span>'+(G.ph==='pick'?'วางแผน':G.ph==='meet'?'เผชิญหน้า':G.ph==='fight'?'⚔ ต่อสู้':'ประกาศผล')+' <b id="tm"></b></span>'+(local?'':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
  else h.innerHTML=(local?'<span>โหมดเล่นคนเดียว</span>':'<span>ห้อง <b>'+esc(code)+'</b></span>')+sndBtn()}
 
 const LGN={a:'<span class="gn">1</span>เริ่มรอบ · สิ่งที่ทำ · เหตุการณ์',m:'<span class="gn">2</span>การเดินทาง',e:'<span class="gn">3</span>เผชิญหน้า · ต่อสู้',h:'<span class="gn">4</span>ภัยในสนาม',u:'<span class="gn">5</span>จบรอบ · พักฟื้น',z:'<span class="gn">6</span>ประกาศจาก Capitol · สนามพลัง'};
@@ -1497,7 +1499,7 @@ function lobbyV(){const isH=G.host===me;const ps=Object.values(P).filter(p=>p.j)
   '<div class="sec"><h3>สนามประลอง</h3><div class="chips">'+opt('setar','',G.ar||'','🎲 สุ่ม')+ARK.map(a=>opt('setar',a,G.ar||'',ARENAS[a].n)).join('')+'</div><p class="hint">'+(G.ar?'กฎพิเศษของแต่ละสนามดูได้ใน "วิธีเล่น"':'สุ่มสนามตอนเริ่มเกม ไม่มีใครรู้ก่อน')+'</p></div>'+
   '<div class="sec"><h3>เวลาต่อรอบ</h3><div class="chips">'+[60,120,180,240].map(n=>opt('sett',n,G.timer,(n/60)+' นาที')).join('')+'</div></div>'+
   '<button class="pri big2" data-a="start">เริ่มเกม</button>'
-  :'<p class="ready">24 บรรณาการ · '+(G.timer/60)+' นาทีต่อรอบ · สนาม: '+(G.ar?'หัวหน้า Gamemaker เลือกไว้แล้ว (ลับ)':'สุ่ม')+'<br>รอหัวหน้า Gamemaker เริ่มเกม…</p>')+
+  :'<p class="ready">24 บรรณาการ · '+(G.timer/60)+' นาทีต่อรอบ · สนาม: '+(G.ar&&ARENAS[G.ar]?ARENAS[G.ar].n:'สุ่ม')+'<br>รอหัวหน้า Gamemaker เริ่มเกม…</p>')+
  '<p class="hint">พรสวรรค์จะถูกสุ่มแบบลับตอนเริ่มเกม</p>'+
  '<div class="foot"><span id="takeover" hidden><button data-a="takeover">รับเป็นหัวหน้า Gamemaker แทน</button></span><button class="ghost" data-a="leave">ออกจากห้อง</button></div></div></div>'}
 
@@ -1590,7 +1592,7 @@ function gameV(){
  // short notices, most important first
  const notes=[];
  if(G.pz)notes.unshift('<b>หัวหน้า Gamemaker หยุดเกมชั่วคราว</b> · เวลาหยุดเดินจนกว่าจะกดเล่นต่อ');
- if(r1)notes.push('สนามประลองครั้งที่ <b>'+(G.gno||74)+'</b>');
+ if(r1)notes.push('สนามประลองครั้งที่ <b>'+(G.gno||74)+'</b> · <b>'+ARENAS[G.arena].n+'</b>');
  const meN=[];if(r1&&alive&&tr)meN.push('พรสวรรค์ของคุณ: <b>'+TN[tr][1]+'</b> · '+TN[tr][2]);if(r1&&alive&&mt.d&&DIST[mt.d])meN.push('บ้านเกิด: <b>เขต '+mt.d+' · '+DIST[mt.d][0]+'</b> · '+DIST[mt.d][1]);
  if(two)notes.push('เหลือ 2 คน · อยู่โซนเดียวกันจะเจอกันแน่นอน');
  if(VW.length)notes.push('⚠ จะถูกปิดเมื่อจบรอบนี้: '+VW.map(z=>zn(AR,z)).join(', '));
@@ -1723,7 +1725,8 @@ function gameV(){
  const ROS='<details class="card ros-c"><summary><h3>บรรณาการ</h3><span class="mute sm">'+T.filter(t=>!t.fake).length+' คนเริ่มเกม · แบ่งตามเขต</span></summary><div class="rosd">'+dts.map(d=>{const g=T.filter(t=>t.d===d);return '<div class="dgrp"><h4>'+(d?'เขต '+d+' · '+DIST[d][0]:'Capitol')+'</h4><div class="ros">'+g.map(trC).join('')+'</div>'+(d?'<p class="dbf">'+DIST[d][1]+'</p>':'')+'</div>'}).join('')+'</div></details>';
  const sk=G.sky&&G.sky.r===G.round&&G.ph==='rev'?G.sky:null;
  const SKY=sk?'<div class="card sky"><h3>ใบหน้าบนท้องฟ้า</h3>'+(sk.ids.length?'<div class="faces">'+sk.ids.map(id=>{const t=T.find(x=>x.id===id);return '<div class="face"><b>'+esc(t.n)+'</b><span>'+dname(t)+'</span>'+(P[id]&&P[id].lw?'<i class="lw">"'+esc(P[id].lw)+'"</i>':'')+'</div>'}).join('')+'</div>':'<p class="mute">วันนี้ไม่มีใครจากไป</p>')+'</div>':'';
- return '<div class="wrap wide"><div class="game g3"><div class="col">'+Rr+'</div><div class="col">'+L+'</div><div class="col side">'+SKY+LOG+ROS+'</div></div></div>'}
+ const kq=Rr.indexOf('</div><div class="card panel dec">');const ME_=kq>=0?Rr.slice(0,kq+6):'',MAIN=kq>=0?Rr.slice(kq+6):Rr;
+ return '<div class="wrap wide">'+(SKY?SKY.replace('card sky','card sky skyban'):'')+'<div class="game g3"><div class="col">'+ME_+L+'</div><div class="col mainc">'+MAIN+'</div><div class="col side">'+LOG+ROS+'</div></div></div>'}
 
 function overV(){const T=G.T,w=T.find(t=>t.id===G.win);const rows=(w?[{id:w.id,r:'—'}]:[]).concat(G.deaths.slice().reverse());
  return '<div class="wrap"><div class="game"><div class="card"><p class="reveal">🗺️ สนามประลองครั้งที่ '+(G.gno||74)+' คือ <b>'+ARENAS[G.arena].n+'</b> — '+esc(ARENAS[G.arena].r||'')+(WSRC[G.arena]?' · แหล่งน้ำ: '+WSRC[G.arena].split('').map(b=>ARENAS[G.arena].z[b]?ARENAS[G.arena].z[b][0]:b).join(', '):'')+'</p><p class="mute">จบเกมในวันที่ '+DAY(G.round)+' ('+G.round+' รอบ)</p><div class="big">'+(w?esc(w.n)+' ชนะ!':'ไม่มีใครรอด')+'</div>'+
